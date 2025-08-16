@@ -1,0 +1,1432 @@
+/* Integração Gesplan - Pipeline do Previsto da carteira Pagar
+
+@author: TOTVS
+@since 10/2022
+@see https://tdn.totvs.com/pages/viewpage.action?pageId=716362952 
+*/
+-----------------------------------------------------------------------------------------------------------------------------
+
+--pk:externalCodeHeader,externalCodeDetail,eventType
+
+-- Retorna conteudo do campo indicado no cadastro do FlexField
+CREATE TEMP FUNCTION Val_Array(array_flex_values string, flex_field string, StgSettings bool)
+  RETURNS STRING AS (
+    TRIM(
+      REGEXP_EXTRACT(
+        SPLIT(
+          REPLACE(
+            array_flex_values,
+            -- caso nomes parecidos, exemplo A2_SALDUP, A2_SALDUPM
+            -- precisamos diferenciar o trecho para que REGEXP_EXTRACT
+            -- consiga extrair o valor correto, independente da
+            -- ordenacao no array
+            CONCAT(flex_field, '\"'), -- caractere diferenciador
+            '\":\"'
+          ),
+          If(StgSettings=true, '\":\":\"', '\":\"\":\",\"setting_value\":\"')                
+        )[SAFE_OFFSET(1)],
+        r'(.*?)[:\"}]'
+      )
+    )
+);
+
+-----------------------------------------------------------------------------------------------------------------------------
+WITH
+-----------------------------------------------------------------------------------------------------------------------------
+-- Lista os flexfields cadastrados no App settings da Carol
+Lookup_app_setting AS (
+  SELECT
+    mdmTenantId,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex004', false) pagprevflex004,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex005', false) pagprevflex005,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex006', false) pagprevflex006,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex007', false) pagprevflex007,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex008', false) pagprevflex008,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex009', false) pagprevflex009,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex010', false) pagprevflex010,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex011', false) pagprevflex011,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex012', false) pagprevflex012,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex013', false) pagprevflex013,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex014', false) pagprevflex014,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex015', false) pagprevflex015,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex016', false) pagprevflex016,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex017', false) pagprevflex017,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex018', false) pagprevflex018,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex019', false) pagprevflex019,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex020', false) pagprevflex020,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex021', false) pagprevflex021,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex022', false) pagprevflex022,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex023', false) pagprevflex023,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex024', false) pagprevflex024,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex025', false) pagprevflex025,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex026', false) pagprevflex026,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex027', false) pagprevflex027,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex028', false) pagprevflex028,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex029', false) pagprevflex029,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex030', false) pagprevflex030,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex031', false) pagprevflex031,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex032', false) pagprevflex032,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex033', false) pagprevflex033,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex034', false) pagprevflex034,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex035', false) pagprevflex035,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex036', false) pagprevflex036,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex037', false) pagprevflex037,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex038', false) pagprevflex038,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex039', false) pagprevflex039,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex040', false) pagprevflex040,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex041', false) pagprevflex041,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex042', false) pagprevflex042,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex043', false) pagprevflex043,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex044', false) pagprevflex044,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex045', false) pagprevflex045,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex046', false) pagprevflex046,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex047', false) pagprevflex047,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex048', false) pagprevflex048,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex049', false) pagprevflex049,
+    Val_Array(TO_JSON_STRING(sq2), 'pagprevflex050', false) pagprevflex050
+  FROM
+    (
+      SELECT
+        s.mdmTenantId,
+        ARRAY_AGG(s) AS settings
+      FROM
+        (
+          Select
+            * Except(ranking)
+          From
+            (
+              Select
+                mdmDeleted,
+                mdmTenantId,
+                app_name,
+                setting_name,
+                setting_value,
+                ROW_NUMBER() Over (Partition By mdmTenantId, setting_name Order By mdmCounterForEntity Desc, mdmLastUpdated Desc) as ranking
+              From
+                stg_internal_app_setting
+              Where 
+                app_name = 'gesplanprotheuslink' 
+                And group_name = "Pagar_Previsto"  
+                And setting_name like 'pagprevflex%' 
+                And Coalesce(setting_value,'') <> ''
+            )
+          WHERE
+            ranking = 1
+            And (mdmDeleted Is Null Or mdmDeleted = false)
+        ) AS s
+      GROUP BY
+        s.mdmTenantId
+    ) as sq2
+),
+
+----------------------------------------------------------------------------
+-- Ultimo timestamp do registro da staging que foi gravado no Datamodel
+max_stg_counter AS (
+  SELECT
+    COALESCE(MAX(mdmStagingCounter), 0) AS maxStagingCounter
+  FROM
+    contaspagarprevisto
+    --removido tag timestamp para não reprocessar novamente titulos
+    --And mdmStagingCounter < start_from
+),
+
+protheus_sharing as (     
+  SELECT
+    mdmTenantId,
+    company_group, 
+    (
+      SELECT
+        sharing.branch_code_size
+      FROM
+        UNNEST(arr) AS sharing
+      WHERE 
+        sharing.table = 'SED'
+    ) AS sed,
+    (
+      SELECT
+        sharing.branch_code_size
+      FROM
+        UNNEST(arr) AS sharing
+      WHERE
+        sharing.table = 'CT1'
+    ) AS ct1,
+    (
+      SELECT
+        sharing.branch_code_size
+      FROM
+        UNNEST(arr) AS sharing
+      WHERE
+        sharing.table = 'CTT'
+    ) AS ctt,        
+    (
+      SELECT
+        sharing.branch_code_size
+      FROM
+        UNNEST(arr) AS sharing
+      WHERE
+        sharing.table = 'SX5'
+    ) AS sx5,              
+    (
+      SELECT
+        sharing.branch_code_size
+      FROM
+        UNNEST(arr) AS sharing
+      WHERE
+        sharing.table = 'SA2'
+    ) AS sa2      
+  FROM
+    (
+      SELECT
+        mdmTenantId,
+        company_group,
+        ARRAY_AGG(stg) AS arr
+      FROM
+        (
+          SELECT
+            mdmTenantId,
+            mdmDeleted,
+            company_group,
+            `table`,
+            branch_code_size,
+            Row_Number() OVER (PARTITION BY mdmTenantId, `table`, company_group Order By mdmCounterForEntity Desc, mdmLastUpdated Desc) as ranking
+          From
+            stg_protheus_carol_protheus_sharing
+          Where
+            `table` In ('SED','CT1','CTT','SX5','SA2')
+        ) as stg
+      WHERE
+        ranking = 1 
+        And (mdmDeleted = False OR mdmDeleted IS NULL)
+      GROUP BY
+        mdmTenantId,
+        company_group
+    )
+),
+
+----------------------------------------------------------------------------
+-- Staging base
+se2_principal AS (
+  SELECT
+    *
+  FROM
+    (
+      SELECT
+        dedupl_se2.mdmTenantId,
+        dedupl_se2.company_group,
+        deleted,
+        protheus_pk protheus_pk_se2,
+        protheus_pk,
+        timestamp,
+        company,
+        unity,
+        branch,
+        mdmBatchId,
+        mdmBatchIdSequence,
+        mdmAuditId,
+        mdmId,
+        mdmCounterForEntity,
+        _ingestionDateTime as __mdmCounterForEntity2,
+        --timestamp-- maxStagingCounter,
+        mdmEntityType,
+        E2_FILIAL,
+        E2_PREFIXO,
+        E2_NUM,
+        E2_PARCELA,
+        E2_FORNECE,
+        E2_LOJA,
+        E2_FILORIG,
+        E2_TIPO,
+        E2_NATUREZ,
+        E2_CCUSTO,
+        E2_FORMPAG,
+        E2_MOEDA,
+        E2_EMISSAO,
+        E2_EMIS1,
+        E2_HIST,
+        E2_VENCTO,
+        E2_VENCREA,
+        E2_BAIXA,
+        E2_SALDO,
+        E2_ACRESC,
+        E2_DECRESC,
+        E2_VLCRUZ,
+        E2_VALOR,
+        `labs-app-mdm-production.a_techfin`.sf4_filial_rule(E2_FILORIG,CAST(sharing.sed as int64)) E2_FILORIG_sed,
+        `labs-app-mdm-production.a_techfin`.sf4_filial_rule(E2_FILORIG,CAST(sharing.ct1 as int64)) E2_FILORIG_ct1,  
+        `labs-app-mdm-production.a_techfin`.sf4_filial_rule(E2_FILORIG,CAST(sharing.ctt as int64)) E2_FILORIG_ctt, 
+        `labs-app-mdm-production.a_techfin`.sf4_filial_rule(E2_FILORIG,CAST(sharing.sx5 as int64)) E2_FILORIG_sx5,
+        `labs-app-mdm-production.a_techfin`.sf4_filial_rule(E2_FILORIG,CAST(sharing.sa2 as int64)) E2_FILORIG_sa2,      
+        Trim(dedupl_se2.E2_FORNECE) as FORNECE, 
+        trim(dedupl_se2.E2_LOJA) as LOJA, 
+        trim(dedupl_se2.E2_TIPO) as TIPO,
+        trim(dedupl_se2.E2_MOEDA) as MOEDA, 
+        trim(dedupl_se2.E2_FORMPAG) as FORMPAG, 
+        trim(dedupl_se2.E2_CCUSTO) as CCUSTO,
+        --FlexFields--
+        If(pagprevflex004 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex004, true)) as FlexFld004,
+        If(pagprevflex005 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex005, true)) as FlexFld005,
+        If(pagprevflex006 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex006, true)) as FlexFld006,
+        If(pagprevflex007 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex007, true)) as FlexFld007,
+        If(pagprevflex008 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex008, true)) as FlexFld008,
+        If(pagprevflex009 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex009, true)) as FlexFld009,
+        If(pagprevflex010 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex010, true)) as FlexFld010,
+        If(pagprevflex011 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex011, true)) as FlexFld011,
+        If(pagprevflex012 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex012, true)) as FlexFld012,
+        If(pagprevflex013 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex013, true)) as FlexFld013,
+        If(pagprevflex014 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex014, true)) as FlexFld014,
+        If(pagprevflex015 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex015, true)) as FlexFld015,
+        If(pagprevflex016 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex016, true)) as FlexFld016,
+        If(pagprevflex017 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex017, true)) as FlexFld017,
+        If(pagprevflex018 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex018, true)) as FlexFld018,
+        If(pagprevflex019 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex019, true)) as FlexFld019,
+        If(pagprevflex020 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex020, true)) as FlexFld020,
+        If(pagprevflex021 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex021, true)) as FlexFld021,
+        If(pagprevflex022 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex022, true)) as FlexFld022,
+        If(pagprevflex023 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex023, true)) as FlexFld023,
+        If(pagprevflex024 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex024, true)) as FlexFld024,
+        If(pagprevflex025 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex025, true)) as FlexFld025,
+        If(pagprevflex026 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex026, true)) as FlexFld026,
+        If(pagprevflex027 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex027, true)) as FlexFld027,
+        If(pagprevflex028 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex028, true)) as FlexFld028,
+        If(pagprevflex029 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex029, true)) as FlexFld029,
+        If(pagprevflex030 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex030, true)) as FlexFld030,
+        If(pagprevflex031 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex031, true)) as FlexFld031,
+        If(pagprevflex032 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex032, true)) as FlexFld032,
+        If(pagprevflex033 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex033, true)) as FlexFld033,
+        If(pagprevflex034 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex034, true)) as FlexFld034,
+        If(pagprevflex035 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex035, true)) as FlexFld035,
+        If(pagprevflex036 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex036, true)) as FlexFld036,
+        If(pagprevflex037 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex037, true)) as FlexFld037,
+        If(pagprevflex038 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex038, true)) as FlexFld038,
+        If(pagprevflex039 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex039, true)) as FlexFld039,
+        If(pagprevflex040 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex040, true)) as FlexFld040,
+        If(pagprevflex041 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex041, true)) as FlexFld041,
+        If(pagprevflex042 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex042, true)) as FlexFld042,
+        If(pagprevflex043 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex043, true)) as FlexFld043,
+        If(pagprevflex044 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex044, true)) as FlexFld044,
+        If(pagprevflex045 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex045, true)) as FlexFld045,
+        If(pagprevflex046 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex046, true)) as FlexFld046,
+        If(pagprevflex047 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex047, true)) as FlexFld047,
+        If(pagprevflex048 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex048, true)) as FlexFld048,
+        If(pagprevflex049 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex049, true)) as FlexFld049,
+        If(pagprevflex050 is null, null, Val_Array(TO_JSON_STRING(dedupl_se2), pagprevflex050, true)) as FlexFld050
+      FROM 
+        (
+          SELECT
+            * EXCEPT(ranking)
+          FROM
+            (
+              SELECT
+                *,
+                ROW_NUMBER() OVER (partition BY mdmTenantId, protheus_pk 
+                  Order By mdmCounterForEntity Desc, mdmLastUpdated Desc, Datetime(Safe.parse_datetime("%FT%H:%M:%E3S", timestamp)) Desc) as ranking,
+                protheus_pk protheus_pk_se2
+              From
+                stg_protheus_carol_se2
+                --timestamp-- Cross Join max_stg_counter As max_counter
+              Where
+                (NOT ENDS_WITH(stg_protheus_carol_se2.E2_TIPO, '-'))
+                --timestamp-- and _ingestionDatetime > SAFE.DATETIME(TIMESTAMP_MICROS(SAFE_CAST(max_counter.maxStagingCounter AS INT64)))        
+            ) as se2
+          WHERE
+            ranking = 1 
+        ) as dedupl_se2
+        Inner Join protheus_sharing as sharing ON
+          dedupl_se2.mdmTenantId = sharing.mdmTenantId
+          and dedupl_se2.company_group = sharing.company_group
+        Left Join Lookup_App_Setting lk on
+          dedupl_se2.mdmTenantId = lk.mdmTenantId
+    ) AS stg_se2_with_flex
+),
+
+----------------------------------------------------------------------------
+-- Abatimentos 
+se2_abatimentos AS (
+  SELECT
+    mdmTenantId,
+    company_group,
+    E2_FILIAL as FILIALAB,
+    E2_PREFIXO as PREFIXOAB,
+    E2_NUM as NUMAB,
+    E2_PARCELA as PARCELAAB,
+    E2_FORNECE as FORNECEAB,
+    E2_LOJA as LOJAAB,
+    sum(SAFE_CAST(E2_VALOR AS FLOAT64)) as ABAT
+  From
+    (
+      SELECT
+        * EXCEPT(ranking, deleted)
+      From
+        (
+          Select
+            mdmTenantId,
+            company_group,
+            E2_FILIAL,
+            E2_PREFIXO,
+            E2_NUM,
+            E2_PARCELA,
+            E2_FORNECE,
+            E2_LOJA,
+            E2_VALOR,
+            deleted,
+            ROW_NUMBER() Over (Partition By mdmTenantId,protheus_pk Order By mdmCounterForEntity Desc, mdmLastUpdated Desc, Datetime(Safe.parse_datetime("%FT%H:%M:%E3S", timestamp)) Desc) as ranking
+          From
+            stg_protheus_carol_se2
+          Where
+            ENDS_WITH(stg_protheus_carol_se2.E2_TIPO, '-')            
+         )
+      Where
+        ranking = 1
+        and TRIM(deleted)='false'
+    )
+  Group By
+    mdmTenantId,
+    company_group,
+    E2_FILIAL,
+    E2_PREFIXO,
+    E2_NUM,
+    E2_PARCELA,
+    E2_FORNECE,
+    E2_LOJA
+),
+
+----------------------------------------------------------------------------
+-- Vinculo do titulo pricipal com total de abatimentos dele
+stg_se2 AS (
+  Select 
+    se2_principal.*,
+    se2_abatimentos.ABAT
+  From
+    se2_principal
+    Left Join se2_abatimentos On
+      se2_principal.mdmTenantId = se2_abatimentos.mdmTenantId
+      And se2_principal.company_group = se2_abatimentos.company_group
+      And se2_principal.E2_FILIAL = se2_abatimentos.FILIALAB
+      And se2_principal.E2_PREFIXO = se2_abatimentos.PREFIXOAB
+      And se2_principal.E2_NUM = se2_abatimentos.NUMAB
+      And se2_principal.E2_PARCELA = se2_abatimentos.PARCELAAB
+      And se2_principal.E2_FORNECE = se2_abatimentos.FORNECEAB
+      And se2_principal.E2_LOJA = se2_abatimentos.LOJAAB
+    Inner join protheus_sharing as sharing on
+      sharing.mdmTenantId       = se2_principal.mdmTenantId
+      and sharing.company_group = se2_principal.company_group      
+),
+
+sx5_05_consolidate as (
+  select
+    * except(ranking)
+  from
+    (
+      select
+        mdmTenantId,
+        company_group,
+        trim(X5_CHAVE) as X5_CHAVE,
+        X5_FILIAL,
+        X5_DESCRI,
+        row_number() over (partition by mdmTenantId, company_group, X5_FILIAL, X5_TABELA, X5_CHAVE Order By mdmCounterForEntity Desc, mdmLastUpdated Desc) as ranking
+      from
+        stg_protheus_carol_sx5
+      where
+        X5_TABELA='05'
+        and TRIM(stg_protheus_carol_sx5.Deleted)='false'
+    ) 
+  where
+    ranking = 1
+),
+
+sx5_58_consolidate as (
+  select
+    * except(ranking)
+  from
+    (
+      select
+        mdmTenantId,
+        company_group,
+        trim(X5_CHAVE) as X5_CHAVE,
+        X5_FILIAL,
+        X5_DESCRI,
+        row_number() over (partition by mdmTenantId, company_group, X5_FILIAL, X5_TABELA, X5_CHAVE Order By mdmCounterForEntity Desc, mdmLastUpdated Desc) as ranking
+      from
+        stg_protheus_carol_sx5
+      where
+        X5_TABELA='58'
+        and TRIM(stg_protheus_carol_sx5.Deleted)='false'
+    )
+  where
+    ranking = 1 
+),
+
+fk7_consolidate as (
+  SELECT
+    * EXCEPT(ranking, mdmDeleted)
+  FROM
+    (
+      SELECT
+        company_group,
+        FK7_FILTIT,
+        FK7_PREFIX,
+        FK7_NUM,
+        FK7_PARCEL,
+        FK7_TIPO,
+        trim(FK7_CLIFOR) as FK7_CLIFOR,
+        trim(FK7_LOJA) as FK7_LOJA,
+        FK7_FILIAL,
+        FK7_IDDOC,
+        FK7_ALIAS,
+        mdmTenantId,
+        mdmDeleted,
+        Deleted,
+        protheus_pk,
+        mdmCounterForEntity,
+        mdmLastUpdated,
+        ROW_NUMBER() OVER (PARTITION BY mdmTenantId, protheus_pk Order By mdmCounterForEntity Desc, mdmLastUpdated Desc) as ranking
+      FROM
+        stg_protheus_carol_fk7
+      WHERE
+        TRIM(FK7_ALIAS) = 'SE2'
+    )
+  WHERE
+    ranking = 1
+    And IFNull(mdmDeleted, false) = false
+),
+
+fk5_consolidate as(
+  SELECT
+    * EXCEPT(ranking, mdmDeleted)
+  FROM
+    (
+      SELECT
+        FK5_FILIAL,
+        FK5_FILORI,
+        FK5_IDDOC,
+        FK5_IDMOV,
+        FK5_DATA,
+        FK5_LOTE,
+        FK5_TPDOC,
+        FK5_VALOR,
+        FK5_RECPAG,
+        FK5_SEQ,
+        FK5_CONTA,
+        FK5_AGENCI,
+        FK5_BANCO,
+        FK5_VLMOE2,
+        FK5_TXMOED,
+        company,
+        unity,
+        branch,
+        mdmId,
+        mdmTenantId,
+        mdmDeleted,
+        Deleted,
+        company_group,
+        ROW_NUMBER() OVER (PARTITION BY mdmTenantId, protheus_pk Order By mdmCounterForEntity Desc, mdmLastUpdated Desc) as ranking
+      FROM
+        stg_protheus_carol_fk5
+      WHERE
+        (TRIM(stg_protheus_carol_fk5.FK5_TPDOC)='PA' 
+          OR TRIM(stg_protheus_carol_fk5.FK5_TPDOC)='ES')
+        And TRIM(Deleted)='false'                         
+    )
+  WHERE
+    ranking = 1
+    And IFNull(mdmDeleted, false) = false
+),
+
+sed_consolidate as (
+  SELECT
+    *
+  FROM
+    (
+      SELECT
+        dedupl_sed.mdmTenantId,
+        dedupl_sed.company_group,
+        ED_CODIGO,
+        ED_FILIAL,
+        ED_DEBITO,
+        ED_CCD,
+        TRIM(ED_CCD) as trim_ED_CCD,
+        --FlexFields--
+        If(pagprevflex004 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex004, true)) as FlexFld004,
+        If(pagprevflex005 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex005, true)) as FlexFld005,
+        If(pagprevflex006 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex006, true)) as FlexFld006,
+        If(pagprevflex007 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex007, true)) as FlexFld007,
+        If(pagprevflex008 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex008, true)) as FlexFld008,
+        If(pagprevflex009 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex009, true)) as FlexFld009,
+        If(pagprevflex010 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex010, true)) as FlexFld010,
+        If(pagprevflex011 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex011, true)) as FlexFld011,
+        If(pagprevflex012 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex012, true)) as FlexFld012,
+        If(pagprevflex013 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex013, true)) as FlexFld013,
+        If(pagprevflex014 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex014, true)) as FlexFld014,
+        If(pagprevflex015 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex015, true)) as FlexFld015,
+        If(pagprevflex016 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex016, true)) as FlexFld016,
+        If(pagprevflex017 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex017, true)) as FlexFld017,
+        If(pagprevflex018 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex018, true)) as FlexFld018,
+        If(pagprevflex019 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex019, true)) as FlexFld019,
+        If(pagprevflex020 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex020, true)) as FlexFld020,
+        If(pagprevflex021 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex021, true)) as FlexFld021,
+        If(pagprevflex022 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex022, true)) as FlexFld022,
+        If(pagprevflex023 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex023, true)) as FlexFld023,
+        If(pagprevflex024 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex024, true)) as FlexFld024,
+        If(pagprevflex025 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex025, true)) as FlexFld025,
+        If(pagprevflex026 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex026, true)) as FlexFld026,
+        If(pagprevflex027 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex027, true)) as FlexFld027,
+        If(pagprevflex028 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex028, true)) as FlexFld028,
+        If(pagprevflex029 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex029, true)) as FlexFld029,
+        If(pagprevflex030 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex030, true)) as FlexFld030,
+        If(pagprevflex031 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex031, true)) as FlexFld031,
+        If(pagprevflex032 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex032, true)) as FlexFld032,
+        If(pagprevflex033 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex033, true)) as FlexFld033,
+        If(pagprevflex034 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex034, true)) as FlexFld034,
+        If(pagprevflex035 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex035, true)) as FlexFld035,
+        If(pagprevflex036 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex036, true)) as FlexFld036,
+        If(pagprevflex037 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex037, true)) as FlexFld037,
+        If(pagprevflex038 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex038, true)) as FlexFld038,
+        If(pagprevflex039 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex039, true)) as FlexFld039,
+        If(pagprevflex040 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex040, true)) as FlexFld040,
+        If(pagprevflex041 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex041, true)) as FlexFld041,
+        If(pagprevflex042 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex042, true)) as FlexFld042,
+        If(pagprevflex043 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex043, true)) as FlexFld043,
+        If(pagprevflex044 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex044, true)) as FlexFld044,
+        If(pagprevflex045 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex045, true)) as FlexFld045,
+        If(pagprevflex046 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex046, true)) as FlexFld046,
+        If(pagprevflex047 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex047, true)) as FlexFld047,
+        If(pagprevflex048 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex048, true)) as FlexFld048,
+        If(pagprevflex049 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex049, true)) as FlexFld049,
+        If(pagprevflex050 is null, null, Val_Array(TO_JSON_STRING(dedupl_sed), pagprevflex050, true)) as FlexFld050
+      FROM
+        (
+          SELECT
+            * EXCEPT(ranking, mdmDeleted)
+          FROM
+            (
+              SELECT
+                *,
+                ROW_NUMBER() OVER (PARTITION BY mdmTenantId, protheus_pk Order By mdmCounterForEntity Desc, mdmLastUpdated Desc) as ranking
+              FROM
+                stg_protheus_carol_sed
+              WHERE
+                TRIM(Deleted)='false'
+            ) sed
+          WHERE
+            ranking = 1
+            And IFNull(mdmDeleted, false) = false
+        ) as dedupl_sed
+        Left Join Lookup_App_Setting lk on
+        dedupl_sed.mdmTenantId = lk.mdmTenantId
+    ) sed_with_flex
+),
+
+ct1_consolidate as (
+  SELECT
+    * EXCEPT(ranking, mdmDeleted)
+  FROM
+    (
+      SELECT
+        company_group,
+        CT1_CONTA,
+        CT1_FILIAL,
+        CT1_DESC01,
+        CT1_NATCTA,
+        mdmTenantId,
+        mdmDeleted,
+        Deleted,
+        ROW_NUMBER() OVER (PARTITION BY mdmTenantId, protheus_pk Order By mdmCounterForEntity Desc, mdmLastUpdated Desc) as ranking
+      FROM
+        stg_protheus_carol_ct1
+      WHERE
+        TRIM(Deleted)='false'
+    )
+  WHERE
+    ranking = 1
+    And IFNull(mdmDeleted, false) = false
+),
+
+ctt_consolidate as (
+  SELECT
+    * EXCEPT(ranking, mdmDeleted)
+  FROM
+    (
+      SELECT
+        company_group,
+        TRIM(CTT_CUSTO) as CUSTO,
+        CTT_FILIAL,
+        CTT_DESC01,
+        mdmTenantId,
+        mdmDeleted,
+        Deleted,
+        ROW_NUMBER() OVER (PARTITION BY mdmTenantId, protheus_pk Order By mdmCounterForEntity Desc, mdmLastUpdated Desc) as ranking
+      FROM
+        stg_protheus_carol_ctt
+      WHERE
+        TRIM(Deleted)='false'
+    )
+  WHERE 
+    ranking = 1
+    And IFNull(mdmDeleted, false) = false
+),
+
+sev_consolidate as (
+  SELECT
+    * EXCEPT(ranking, mdmDeleted)
+  FROM
+    (
+      SELECT
+        EV_FILIAL,
+        EV_PREFIXO,
+        EV_NUM,
+        EV_PARCELA,
+        EV_TIPO,
+        trim(EV_CLIFOR) as EV_CLIFOR,
+        trim(EV_LOJA) as EV_LOJA,
+        EV_NATUREZ,
+        EV_IDENT,
+        EV_SEQ,
+        EV_SITUACA,
+        EV_MSUID,
+        EV_VALOR,
+        EV_PERC,
+        company_group,
+        mdmTenantId,
+        mdmDeleted,
+        Deleted,
+        mdmCounterForEntity,
+        _ingestionDateTime as __mdmCounterForEntity3,
+        ROW_NUMBER() OVER (PARTITION BY mdmTenantId, EV_MSUID Order By mdmCounterForEntity Desc, mdmLastUpdated Desc) as ranking
+      FROM
+        stg_protheus_carol_sev
+      WHERE
+        EV_IDENT='1'  --Emissao
+        And EV_MSUID is not null
+    )
+  WHERE
+    ranking = 1
+    And IFNull(mdmDeleted, false) = false
+),
+
+sez_consolidate as (
+  SELECT
+    * EXCEPT(ranking, mdmDeleted)
+  FROM
+    (
+      SELECT
+        EZ_FILIAL,
+        EZ_PREFIXO,
+        EZ_NUM,
+        EZ_PARCELA,
+        EZ_TIPO,
+        trim(EZ_CLIFOR) as EZ_CLIFOR,
+        EZ_CCUSTO,
+        trim(EZ_LOJA) as EZ_LOJA,
+        EZ_NATUREZ,
+        EZ_IDENT,
+        EZ_SEQ,
+        EZ_SITUACA,
+        EZ_MSUID,
+        EZ_VALOR,
+        company_group,
+        EZ_PERC,
+        mdmTenantId,
+        mdmDeleted,
+        Deleted,
+        mdmCounterForEntity,
+        _ingestionDateTime as __mdmCounterForEntity4,
+        ROW_NUMBER() OVER (PARTITION BY mdmTenantId, EZ_MSUID Order By mdmCounterForEntity Desc, mdmLastUpdated Desc) as ranking
+      FROM
+        stg_protheus_carol_sez
+      WHERE
+        EZ_IDENT='1'
+        And EZ_MSUID is not null
+    )
+  WHERE
+    ranking = 1 
+    And IFNull(mdmDeleted, false) = false
+),
+
+currency as(
+  SELECT
+    * EXCEPT(ranking)
+  FROM
+    (
+      SELECT
+        mdmTenantId,
+        company_group,
+        mdmDeleted,
+        protheus_pk,
+        SPLIT(trim(protheus_pk),'|')[OFFSET(1)] as SplitProtheusPk,
+        name,
+        ROW_NUMBER() OVER (PARTITION BY mdmTenantId, protheus_pk ORDER BY mdmCounterForEntity DESC, mdmLastUpdated Desc) as ranking
+      FROM
+        stg_protheus_carol_currency
+      where
+        TRIM(Deleted)='false'
+    )
+  WHERE
+    ranking = 1
+    AND IFNull(mdmDeleted,False) = False
+),
+
+sa2_consolidate as (
+  SELECT
+    *
+  FROM
+    (
+      SELECT
+        dedupl_sa2.mdmTenantId,
+        dedupl_sa2.company_group,
+        A2_FILIAL,
+        A2_COD,
+        A2_LOJA,
+        A2_NOME,
+        --FlexFields--
+        If(pagprevflex004 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex004, true)) as FlexFld004,
+        If(pagprevflex005 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex005, true)) as FlexFld005,
+        If(pagprevflex006 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex006, true)) as FlexFld006,
+        If(pagprevflex007 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex007, true)) as FlexFld007,
+        If(pagprevflex008 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex008, true)) as FlexFld008,
+        If(pagprevflex009 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex009, true)) as FlexFld009,
+        If(pagprevflex010 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex010, true)) as FlexFld010,
+        If(pagprevflex011 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex011, true)) as FlexFld011,
+        If(pagprevflex012 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex012, true)) as FlexFld012,
+        If(pagprevflex013 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex013, true)) as FlexFld013,
+        If(pagprevflex014 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex014, true)) as FlexFld014,
+        If(pagprevflex015 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex015, true)) as FlexFld015,
+        If(pagprevflex016 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex016, true)) as FlexFld016,
+        If(pagprevflex017 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex017, true)) as FlexFld017,
+        If(pagprevflex018 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex018, true)) as FlexFld018,
+        If(pagprevflex019 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex019, true)) as FlexFld019,
+        If(pagprevflex020 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex020, true)) as FlexFld020,
+        If(pagprevflex021 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex021, true)) as FlexFld021,
+        If(pagprevflex022 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex022, true)) as FlexFld022,
+        If(pagprevflex023 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex023, true)) as FlexFld023,
+        If(pagprevflex024 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex024, true)) as FlexFld024,
+        If(pagprevflex025 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex025, true)) as FlexFld025,
+        If(pagprevflex026 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex026, true)) as FlexFld026,
+        If(pagprevflex027 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex027, true)) as FlexFld027,
+        If(pagprevflex028 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex028, true)) as FlexFld028,
+        If(pagprevflex029 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex029, true)) as FlexFld029,
+        If(pagprevflex030 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex030, true)) as FlexFld030,
+        If(pagprevflex031 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex031, true)) as FlexFld031,
+        If(pagprevflex032 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex032, true)) as FlexFld032,
+        If(pagprevflex033 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex033, true)) as FlexFld033,
+        If(pagprevflex034 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex034, true)) as FlexFld034,
+        If(pagprevflex035 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex035, true)) as FlexFld035,
+        If(pagprevflex036 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex036, true)) as FlexFld036,
+        If(pagprevflex037 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex037, true)) as FlexFld037,
+        If(pagprevflex038 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex038, true)) as FlexFld038,
+        If(pagprevflex039 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex039, true)) as FlexFld039,
+        If(pagprevflex040 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex040, true)) as FlexFld040,
+        If(pagprevflex041 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex041, true)) as FlexFld041,
+        If(pagprevflex042 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex042, true)) as FlexFld042,
+        If(pagprevflex043 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex043, true)) as FlexFld043,
+        If(pagprevflex044 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex044, true)) as FlexFld044,
+        If(pagprevflex045 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex045, true)) as FlexFld045,
+        If(pagprevflex046 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex046, true)) as FlexFld046,
+        If(pagprevflex047 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex047, true)) as FlexFld047,
+        If(pagprevflex048 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex048, true)) as FlexFld048,
+        If(pagprevflex049 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex049, true)) as FlexFld049,
+        If(pagprevflex050 is null, null, Val_Array(TO_JSON_STRING(dedupl_sa2), pagprevflex050, true)) as FlexFld050
+      FROM
+        (
+          SELECT
+            * EXCEPT(ranking, mdmDeleted) 
+          FROM
+            (
+              SELECT
+                *,
+                ROW_NUMBER() OVER (PARTITION BY mdmTenantId, protheus_pk Order By mdmCounterForEntity Desc, mdmLastUpdated Desc) as ranking
+              FROM
+                stg_protheus_carol_sa2
+              WHERE
+                TRIM(Deleted)='false'
+            ) sa2
+          WHERE
+            ranking = 1
+            And IFNull(mdmDeleted, false) = false
+        ) as dedupl_sa2
+        Left Join Lookup_App_Setting lk on
+          dedupl_sa2.mdmTenantId = lk.mdmTenantId
+    ) as sa2_with_flex
+),
+
+pa_est as (
+  select
+    *
+  from
+    (select
+      stg.mdmTenantId,
+      stg.company_group,
+      fk5.FK5_FILORI,
+      fk5.FK5_IDDOC,
+      fk5.FK5_TPDOC,
+      stg.E2_FILORIG,
+      stg.TIPO,
+      ROW_NUMBER() OVER (PARTITION BY fk7.mdmTenantId, stg.protheus_pk_se2 Order By fk7.mdmCounterForEntity Desc, fk7.mdmLastUpdated Desc) as ranking
+    from
+      stg_se2 as stg Inner Join fk7_consolidate as fk7 On
+        stg.mdmTenantId = fk7.mdmTenantId 
+        And stg.company_group = fk7.company_group 
+        And stg.mdmTenantID = stg.mdmTenantID 
+        And stg.company_group = fk7.company_group 
+        And stg.E2_FILIAL = fk7.FK7_FILTIT 
+        And stg.E2_PREFIXO = fk7.FK7_PREFIX
+        And stg.E2_NUM = fk7.FK7_NUM
+        And stg.E2_PARCELA = fk7.FK7_PARCEL
+        And stg.E2_TIPO = fk7.FK7_TIPO
+        And stg.FORNECE = fk7.FK7_CLIFOR
+        And stg.LOJA = fk7.FK7_LOJA
+        And stg.Deleted = fk7.Deleted-- Cenario de exclusao e inclusao de mesma chave iria se perder sem isso
+        And TIPO = 'PA'
+      Inner Join fk5_consolidate as fk5 On
+        fk5.mdmTenantId = stg.mdmTenantId 
+        And fk5.company_group = stg.company_group 
+        And fk5.FK5_FILORI = stg.E2_FILORIG
+        And fk5.FK5_IDDOC = fk7.FK7_IDDOC
+        And FK5_TPDOC = 'ES'
+    )
+  where
+    ranking = 1
+),
+
+-- PA que gera movimento bancário vai como excluido
+-- Não posso simplesmente filtrar, pois ele pode ter nascido sem gerar 
+-- movimento, entao preciso mandar a atualização para remover do Previsto
+pa_mov as (
+  select
+    * except(ranking),
+  from
+    (
+      Select
+        fk7.mdmTenantId tenantId,
+        fk7.company_group comp_group,
+        fk7.FK7_FILTIT fk7_filtit,
+        fk7.FK7_PREFIX fk7_prefix,
+        fk7.FK7_NUM fk7_num,
+        fk7.FK7_PARCEL fk7_parcel,
+        fk7.FK7_TIPO fk7_tipo,
+        fk7.FK7_CLIFOR fk7_clifor,
+        FK7_LOJA fk7_loja,
+        fk7.Deleted pa_deleted,
+        FK7_IDDOC fk7_iddoc,
+        ROW_NUMBER() OVER (PARTITION BY fk7.mdmTenantId, stg.protheus_pk_se2 Order By fk7.mdmCounterForEntity Desc, fk7.mdmLastUpdated Desc) as ranking,
+        -- FlexFields do App settings
+        stg.FlexFld004,
+        stg.FlexFld005,
+        stg.FlexFld006,
+        stg.FlexFld007,
+        stg.FlexFld008,
+        stg.FlexFld009,
+        stg.FlexFld010,
+        stg.FlexFld011,
+        stg.FlexFld012,
+        stg.FlexFld013,
+        stg.FlexFld014,
+        stg.FlexFld015,
+        stg.FlexFld016,
+        stg.FlexFld017,
+        stg.FlexFld018,
+        stg.FlexFld019,
+        stg.FlexFld020,
+        stg.FlexFld021,
+        stg.FlexFld022,
+        stg.FlexFld023,
+        stg.FlexFld024,
+        stg.FlexFld025,
+        stg.FlexFld026,
+        stg.FlexFld027,
+        stg.FlexFld028,
+        stg.FlexFld029,
+        stg.FlexFld030,
+        stg.FlexFld031,
+        stg.FlexFld032,
+        stg.FlexFld033,
+        stg.FlexFld034,
+        stg.FlexFld035,
+        stg.FlexFld036,
+        stg.FlexFld037,
+        stg.FlexFld038,
+        stg.FlexFld039,
+        stg.FlexFld040,
+        stg.FlexFld041,
+        stg.FlexFld042,
+        stg.FlexFld043,
+        stg.FlexFld044,
+        stg.FlexFld045,
+        stg.FlexFld046,
+        stg.FlexFld047,
+        stg.FlexFld048,
+        stg.FlexFld049,
+        stg.FlexFld050,
+      From
+        stg_se2 as stg
+        Inner Join fk7_consolidate as fk7 On
+          stg.mdmTenantId = fk7.mdmTenantId 
+          And stg.company_group = fk7.company_group 
+          And stg.mdmTenantID = stg.mdmTenantID 
+          And stg.company_group = fk7.company_group 
+          And stg.E2_FILIAL = fk7.FK7_FILTIT 
+          And stg.E2_PREFIXO = fk7.FK7_PREFIX
+          And stg.E2_NUM = fk7.FK7_NUM
+          And stg.E2_PARCELA = fk7.FK7_PARCEL
+          And stg.E2_TIPO = fk7.FK7_TIPO
+          And stg.FORNECE = fk7.FK7_CLIFOR
+          And stg.LOJA = fk7.FK7_LOJA
+          And stg.Deleted = fk7.Deleted-- Cenario de exclusao e inclusao de mesma chave iria se perder sem isso
+          And stg.TIPO = 'PA'
+        Inner Join fk5_consolidate as fk5 On
+          fk5.mdmTenantId = stg.mdmTenantId 
+          And fk5.company_group = stg.company_group 
+          And fk5.FK5_FILORI = stg.E2_FILORIG
+          And fk5.FK5_IDDOC = fk7.FK7_IDDOC
+          And fk5.FK5_TPDOC = 'PA'
+        Left Join pa_est On
+          stg.mdmTenantId = pa_est.mdmTenantId 
+          And stg.company_group = pa_est.company_group 
+          And fk5.FK5_FILORI = pa_est.E2_FILORIG
+          And fk5.FK5_IDDOC = pa_est.FK5_IDDOC
+      Where
+        pa_est.FK5_IDDOC is null
+    )
+  where
+    ranking = 1
+),
+
+---------------------
+-- Main Query
+pagar_previsto AS (
+  SELECT        
+    stg.mdmTenantID,
+    stg.company_group,
+    sez.EZ_MSUID  as ezuid,                                                                       
+    sev.EV_MSUID  as evuid,
+    stg.E2_FORNECE as clifor,
+    stg.E2_LOJA as clifor_loja,    
+    stg.E2_FILIAL as filE2,
+    stg.E2_PREFIXO as prefE2,
+    stg.E2_NUM as numE2, 
+    stg.E2_PARCELA as parcelE2,
+    stg.E2_TIPO as tipoE2,
+    CASE  
+      When sez.EZ_MSUID is not null And CAST(sez.Deleted as BOOL) = true Then '1'  Else '0'    END as ezdeleted,
+    CASE
+      When (sev.EV_MSUID is not null And CAST(sev.Deleted as BOOL) = true) 
+            or 
+            (sev.EV_MSUID is not null And sez.EZ_MSUID is not null And CAST(sez.Deleted as BOOL) = false ) Then '1' Else '0'  END as evdeleted,
+    Case
+      When
+        TRIM(stg.timestamp) = ''
+      Then
+        NULL
+      Else
+        DATETIME(safe.parse_datetime("%FT%H:%M:%E3S",  trim(stg.timestamp))) 
+    End                                                                                 as filtroDataAtualizacao,      
+    TO_HEX(MD5(CONCAT(stg.mdmTenantId, stg.protheus_pk, stg.E2_FILORIG)))               as externalCodeHeader,
+    CASE
+      When
+        sez.EZ_MSUID is not null
+      Then
+        sez.EZ_MSUID 
+      When
+        sev.EV_MSUID is not null
+      Then
+        sev.EV_MSUID 
+      Else
+        TO_HEX(MD5(CONCAT(stg.mdmTenantId, stg.protheus_pk, stg.E2_FILORIG))) 
+    END                                                                                 as externalCodeDetail,
+    CASE
+      When
+        sez.EZ_MSUID is not null
+      Then
+        TO_HEX(MD5(CONCAT(stg.mdmTenantId, Replace(sez.EZ_MSUID,'-',''))))
+      When
+        sev.EV_MSUID is not null
+      Then
+        TO_HEX(MD5(CONCAT(stg.mdmTenantId, Replace(sev.EV_MSUID,'-',''))))
+      Else
+        TO_HEX(MD5(CONCAT(stg.mdmTenantId, stg.protheus_pk, stg.E2_FILORIG)))
+    END                                                                                 as __mdmId,
+    CONCAT(stg.company_group,'|',IFNull(stg.company,''),'|',IFNull(stg.unity,'')) as businessUnit_2,
+    CONCAT(stg.company_group,'|',IFNull(stg.company,''),'|',IFNull(stg.unity,''),'|',stg.branch) as divisongroup,
+    CONCAT(stg.company_group,'|',IFNull(stg.company,''),'|',IFNull(stg.unity,''),'|',stg.branch) as divisiongroup,
+    'CP'                                                                                as originSystem,
+    'CONTAS A PAGAR'                                                                    as originSystemName,
+    DATETIME(SAFE.PARSE_TIMESTAMP("%Y%m%d", TRIM(stg.E2_EMISSAO), "-0300"))             as dateOfIssue,
+    CAST(null as Date)                                                                  as dataemissaoNF,
+    DATETIME(SAFE.PARSE_TIMESTAMP("%Y%m%d", TRIM(stg.E2_EMIS1), "-0300"))               as datalanctoNF,
+    If(Trim(stg.E2_HIST)='','SEM DESCRICAO',stg.E2_HIST)                                as description,
+    stg.E2_TIPO				          		                                                    as documentType,
+    sx5_05_consolidate.X5_DESCRI			                                                  as documentTypeName_ptBR,
+    CONCAT(stg.E2_PREFIXO,'|',stg.E2_NUM,'|',stg.E2_PARCELA,'|',stg.E2_TIPO)            as documentNumber,
+    CONCAT(Lpad(stg.E2_MOEDA,2,'0'),'-', IFNull(currency.name,''))                      as currency,
+    ''                                                                                  as bankcurrency,
+    DATETIME(SAFE.PARSE_TIMESTAMP("%Y%m%d", TRIM(stg.E2_VENCTO), "-0300"))              as dueDate2,
+    DATETIME(SAFE.PARSE_TIMESTAMP("%Y%m%d", TRIM(stg.E2_VENCREA), "-0300"))             as dueDateReal,
+    CAST(null as Date)                                                                  as payday2,
+    'S'					                  		                                                  as eventType,       
+    CONCAT(stg.company_group,'|',
+          IFNull(stg.company,''),'|',
+          IFNull(stg.unity,''),'|',
+          stg.branch,'-PREV')                                                           as currentAccount,
+    CONCAT(sa2.A2_FILIAL,'|',sa2.A2_COD,sa2.A2_LOJA)	                                  as beneficiary,
+    sa2.A2_NOME                                                                         as beneficiaryName,
+    '3'                                                                                 as beneficiaryType,
+    'CP'                                                                                as beneficiaryOrigin,
+    stg.E2_FORMPAG                                                                      as motionWay,
+    sx5_58_consolidate.X5_DESCRI   	                                                    as motionWayName_ptBR,
+    ''                                                                                  as paymentNumber,
+    CASE
+      When
+        COALESCE(Trim(stg.E2_BAIXA),'')=''
+      Then
+        If (SAFE_CAST(stg.E2_SALDO AS FLOAT64) - IFNull(SAFE_CAST(stg.ABAT AS FLOAT64),0) + IFNull(SAFE_CAST(stg.E2_ACRESC AS FLOAT64),0) - IFNull(SAFE_CAST(stg.E2_DECRESC AS FLOAT64),0)<0,0,
+            SAFE_CAST(stg.E2_SALDO AS FLOAT64) - IFNull(SAFE_CAST(stg.ABAT AS FLOAT64),0) + IFNull(SAFE_CAST(stg.E2_ACRESC AS FLOAT64),0) - IFNull(SAFE_CAST(stg.E2_DECRESC AS FLOAT64),0) )
+        Else 
+        If (SAFE_CAST(stg.E2_SALDO AS FLOAT64) - IFNull(SAFE_CAST(stg.ABAT AS FLOAT64),0)<0,0,
+            SAFE_CAST(stg.E2_SALDO AS FLOAT64) - IFNull(SAFE_CAST(stg.ABAT AS FLOAT64),0) )
+    End * If (trim(stg.E2_TIPO) = 'NDF',-1,1)                                           as value,
+    CASE
+      When
+        sev.Deleted Is Null 
+        Or CAST(sev.Deleted as BOOL) = true 
+      Then -- Rateio não existe ou deletado
+        CASE
+          When
+            COALESCE(Trim(stg.E2_BAIXA),'')=''
+          Then
+            If (SAFE_CAST(stg.E2_SALDO AS FLOAT64) - IFNull(SAFE_CAST(stg.ABAT AS FLOAT64),0) + IFNull(SAFE_CAST(stg.E2_ACRESC AS FLOAT64),0) - IFNull(SAFE_CAST(stg.E2_DECRESC AS FLOAT64),0)<0,0,
+                SAFE_CAST(stg.E2_SALDO AS FLOAT64) - IFNull(SAFE_CAST(stg.ABAT AS FLOAT64),0) + IFNull(SAFE_CAST(stg.E2_ACRESC AS FLOAT64),0) - IFNull(SAFE_CAST(stg.E2_DECRESC AS FLOAT64),0) )                      
+            Else 
+            If (SAFE_CAST(stg.E2_SALDO AS FLOAT64)<0,0,
+                SAFE_CAST(stg.E2_SALDO AS FLOAT64) )                      
+        End
+      When
+        sez.EZ_PERC Is Not Null
+        And IFNull(CAST(sez.Deleted as BOOL), false) = false
+      Then
+        If (CAST(stg.E2_SALDO AS FLOAT64)	* CAST(sev.EV_PERC AS FLOAT64)	* CAST(sez.EZ_PERC AS FLOAT64)<0,0,
+            CAST(stg.E2_SALDO AS FLOAT64)	* CAST(sev.EV_PERC AS FLOAT64)	* CAST(sez.EZ_PERC AS FLOAT64) )                
+        Else 
+        If (CAST(stg.E2_SALDO AS FLOAT64) * CAST(sev.EV_PERC AS FLOAT64)<0,0,
+            CAST(stg.E2_SALDO AS FLOAT64) * CAST(sev.EV_PERC AS FLOAT64) )             
+    End * If (trim(stg.E2_TIPO) = 'NDF',-1,1)                                           as proratedValue,
+    CAST(stg.E2_VLCRUZ AS FLOAT64) * If (trim(stg.E2_TIPO) = 'NDF',-1,1)                as valueBusiness,-- Gesplan faz o calculo do campo conforme a taxa do conversionBusiness
+    If(CAST(stg.E2_VALOR AS FLOAT64)=0, 0, CAST(stg.E2_VLCRUZ AS FLOAT64)/CAST(stg.E2_VALOR AS FLOAT64) )  as conversionBusiness,
+    If(CAST(stg.E2_VALOR AS FLOAT64)=0, '0', If(CAST(stg.E2_VLCRUZ AS FLOAT64)/CAST(stg.E2_VALOR AS FLOAT64) <> 0 , '1' , '0') ) as fixedRateBusiness,
+    0                                             				                              as valueAccount,
+    If(CAST(stg.E2_VALOR AS FLOAT64)=0, 0, CAST(stg.E2_VLCRUZ AS FLOAT64)/CAST(stg.E2_VALOR AS FLOAT64) )  as conversionAccount,
+    If(CAST(stg.E2_VALOR AS FLOAT64)=0, '0', If(CAST(stg.E2_VLCRUZ AS FLOAT64)/CAST(stg.E2_VALOR AS FLOAT64) <> 0 , '1' , '0')) as fixedRateAccount,      
+    ''                                                                                  as accountingAccountPlan,            
+    If((ct1.CT1_CONTA is null) or (TRIM(ct1.CT1_CONTA) = '') , '0' ,ct1.CT1_CONTA )	    as accountingAccount,
+    ct1.CT1_DESC01	                                                                    as accountingAccountName_ptBR,
+    SAFE_CAST(ct1.CT1_NATCTA AS FLOAT64)                                                as accountingAccountClassification,      
+    ''                                                                                  as costCenterPlan,
+    If((stg.E2_CCUSTO is null) or (TRIM(stg.E2_CCUSTO) = ''), sed.ED_CCD, stg.E2_CCUSTO) as costCenter,
+    ctt.CTT_DESC01	                                                                    as compcostCenterName_ptBR,
+    stg.protheus_pk                                                                     as erp_id,
+    --Rateio
+    stg.E2_NATUREZ                                                                      as flexField001,      
+    COALESCE(sev.EV_NATUREZ,'' )                                                        as flexField002,
+    COALESCE(sez.EZ_CCUSTO,'' )                                                         as flexField003,      
+    -- Rejeição para mdmDeleted
+    If(  CAST(COALESCE(stg.deleted,'false') as BOOL) 
+      Or CAST(COALESCE(sev.Deleted,'false') as BOOL) 
+      Or CAST(COALESCE(sez.Deleted,'false') as BOOL) 
+      Or CAST(stg.E2_SALDO AS FLOAT64) = 0          , 'E' , '')                         as integrationType,
+    If(pa_mov.FK7_IDDOC is not null ,'S', 'N')                                          as PA_MOV,
+    -- Reescrita MetaDado
+    GREATEST(
+      IFNULL(UNIX_MICROS(SAFE.TIMESTAMP(stg.__mdmCounterForEntity2)), 0),
+      IFNULL(UNIX_MICROS(SAFE.TIMESTAMP(sev.__mdmCounterForEntity3)), 0),
+      IFNULL(UNIX_MICROS(SAFE.TIMESTAMP(sez.__mdmCounterForEntity4)), 0)
+    )                                                                                       as __mdmCounterForEntity5,
+    --timestamp-- maxStagingCounter,
+    -- FlexFields do App settings
+    IfNull(stg.FlexFld004, IfNull(pa_mov.FlexFld004 ,IfNull(sed.FlexFld004, sa2.FlexFld004))) as FlexField004,
+    IfNull(stg.FlexFld005, IfNull(pa_mov.FlexFld005 ,IfNull(sed.FlexFld005, sa2.FlexFld005))) as FlexField005,
+    IfNull(stg.FlexFld006, IfNull(pa_mov.FlexFld006 ,IfNull(sed.FlexFld006, sa2.FlexFld006))) as FlexField006,
+    IfNull(stg.FlexFld007, IfNull(pa_mov.FlexFld007 ,IfNull(sed.FlexFld007, sa2.FlexFld007))) as FlexField007,
+    IfNull(stg.FlexFld008, IfNull(pa_mov.FlexFld008 ,IfNull(sed.FlexFld008, sa2.FlexFld008))) as FlexField008,
+    IfNull(stg.FlexFld009, IfNull(pa_mov.FlexFld009 ,IfNull(sed.FlexFld009, sa2.FlexFld009))) as FlexField009,
+    IfNull(stg.FlexFld010, IfNull(pa_mov.FlexFld010 ,IfNull(sed.FlexFld010, sa2.FlexFld010))) as FlexField010,
+    IfNull(stg.FlexFld011, IfNull(pa_mov.FlexFld011 ,IfNull(sed.FlexFld011, sa2.FlexFld011))) as FlexField011,
+    IfNull(stg.FlexFld012, IfNull(pa_mov.FlexFld012 ,IfNull(sed.FlexFld012, sa2.FlexFld012))) as FlexField012,
+    IfNull(stg.FlexFld013, IfNull(pa_mov.FlexFld013 ,IfNull(sed.FlexFld013, sa2.FlexFld013))) as FlexField013,
+    IfNull(stg.FlexFld014, IfNull(pa_mov.FlexFld014 ,IfNull(sed.FlexFld014, sa2.FlexFld014))) as FlexField014,
+    IfNull(stg.FlexFld015, IfNull(pa_mov.FlexFld015 ,IfNull(sed.FlexFld015, sa2.FlexFld015))) as FlexField015,
+    IfNull(stg.FlexFld016, IfNull(pa_mov.FlexFld016 ,IfNull(sed.FlexFld016, sa2.FlexFld016))) as FlexField016,
+    IfNull(stg.FlexFld017, IfNull(pa_mov.FlexFld017 ,IfNull(sed.FlexFld017, sa2.FlexFld017))) as FlexField017,
+    IfNull(stg.FlexFld018, IfNull(pa_mov.FlexFld018 ,IfNull(sed.FlexFld018, sa2.FlexFld018))) as FlexField018,
+    IfNull(stg.FlexFld019, IfNull(pa_mov.FlexFld019 ,IfNull(sed.FlexFld019, sa2.FlexFld019))) as FlexField019,
+    IfNull(stg.FlexFld020, IfNull(pa_mov.FlexFld020 ,IfNull(sed.FlexFld020, sa2.FlexFld020))) as FlexField020,
+    IfNull(stg.FlexFld021, IfNull(pa_mov.FlexFld021 ,IfNull(sed.FlexFld021, sa2.FlexFld021))) as FlexField021,
+    IfNull(stg.FlexFld022, IfNull(pa_mov.FlexFld022 ,IfNull(sed.FlexFld022, sa2.FlexFld022))) as FlexField022,
+    IfNull(stg.FlexFld023, IfNull(pa_mov.FlexFld023 ,IfNull(sed.FlexFld023, sa2.FlexFld023))) as FlexField023,
+    IfNull(stg.FlexFld024, IfNull(pa_mov.FlexFld024 ,IfNull(sed.FlexFld024, sa2.FlexFld024))) as FlexField024,
+    IfNull(stg.FlexFld025, IfNull(pa_mov.FlexFld025 ,IfNull(sed.FlexFld025, sa2.FlexFld025))) as FlexField025,
+    IfNull(stg.FlexFld026, IfNull(pa_mov.FlexFld026 ,IfNull(sed.FlexFld026, sa2.FlexFld026))) as FlexField026,
+    IfNull(stg.FlexFld027, IfNull(pa_mov.FlexFld027 ,IfNull(sed.FlexFld027, sa2.FlexFld027))) as FlexField027,
+    IfNull(stg.FlexFld028, IfNull(pa_mov.FlexFld028 ,IfNull(sed.FlexFld028, sa2.FlexFld028))) as FlexField028,
+    IfNull(stg.FlexFld029, IfNull(pa_mov.FlexFld029 ,IfNull(sed.FlexFld029, sa2.FlexFld029))) as FlexField029,
+    IfNull(stg.FlexFld030, IfNull(pa_mov.FlexFld030 ,IfNull(sed.FlexFld030, sa2.FlexFld030))) as FlexField030,
+    IfNull(stg.FlexFld031, IfNull(pa_mov.FlexFld031 ,IfNull(sed.FlexFld031, sa2.FlexFld031))) as FlexField031,
+    IfNull(stg.FlexFld032, IfNull(pa_mov.FlexFld032 ,IfNull(sed.FlexFld032, sa2.FlexFld032))) as FlexField032,
+    IfNull(stg.FlexFld033, IfNull(pa_mov.FlexFld033 ,IfNull(sed.FlexFld033, sa2.FlexFld033))) as FlexField033,
+    IfNull(stg.FlexFld034, IfNull(pa_mov.FlexFld034 ,IfNull(sed.FlexFld034, sa2.FlexFld034))) as FlexField034,
+    IfNull(stg.FlexFld035, IfNull(pa_mov.FlexFld035 ,IfNull(sed.FlexFld035, sa2.FlexFld035))) as FlexField035,
+    IfNull(stg.FlexFld036, IfNull(pa_mov.FlexFld036 ,IfNull(sed.FlexFld036, sa2.FlexFld036))) as FlexField036,
+    IfNull(stg.FlexFld037, IfNull(pa_mov.FlexFld037 ,IfNull(sed.FlexFld037, sa2.FlexFld037))) as FlexField037,
+    IfNull(stg.FlexFld038, IfNull(pa_mov.FlexFld038 ,IfNull(sed.FlexFld038, sa2.FlexFld038))) as FlexField038,
+    IfNull(stg.FlexFld039, IfNull(pa_mov.FlexFld039 ,IfNull(sed.FlexFld039, sa2.FlexFld039))) as FlexField039,
+    IfNull(stg.FlexFld040, IfNull(pa_mov.FlexFld040 ,IfNull(sed.FlexFld040, sa2.FlexFld040))) as FlexField040,
+    IfNull(stg.FlexFld041, IfNull(pa_mov.FlexFld041 ,IfNull(sed.FlexFld041, sa2.FlexFld041))) as FlexField041,
+    IfNull(stg.FlexFld042, IfNull(pa_mov.FlexFld042 ,IfNull(sed.FlexFld042, sa2.FlexFld042))) as FlexField042,
+    IfNull(stg.FlexFld043, IfNull(pa_mov.FlexFld043 ,IfNull(sed.FlexFld043, sa2.FlexFld043))) as FlexField043,
+    IfNull(stg.FlexFld044, IfNull(pa_mov.FlexFld044 ,IfNull(sed.FlexFld044, sa2.FlexFld044))) as FlexField044,
+    IfNull(stg.FlexFld045, IfNull(pa_mov.FlexFld045 ,IfNull(sed.FlexFld045, sa2.FlexFld045))) as FlexField045,
+    IfNull(stg.FlexFld046, IfNull(pa_mov.FlexFld046 ,IfNull(sed.FlexFld046, sa2.FlexFld046))) as FlexField046,
+    IfNull(stg.FlexFld047, IfNull(pa_mov.FlexFld047 ,IfNull(sed.FlexFld047, sa2.FlexFld047))) as FlexField047,
+    IfNull(stg.FlexFld048, IfNull(pa_mov.FlexFld048 ,IfNull(sed.FlexFld048, sa2.FlexFld048))) as FlexField048,
+    IfNull(stg.FlexFld049, IfNull(pa_mov.FlexFld049 ,IfNull(sed.FlexFld049, sa2.FlexFld049))) as FlexField049,
+    IfNull(stg.FlexFld050, IfNull(pa_mov.FlexFld050 ,IfNull(sed.FlexFld050, sa2.FlexFld050))) as FlexField050,
+  --metadataNoId-v2--
+  FROM
+    stg_se2 as stg
+    -- Controle do compartilhamento de tabelas
+    Inner join protheus_sharing as sharing on
+      sharing.mdmTenantId = stg.mdmTenantId
+      and sharing.company_group = stg.company_group
+
+    inner join sed_consolidate as sed on
+      sed.mdmTenantID=stg.mdmTenantID
+      And sed.company_group=stg.company_group
+      and sed.ED_CODIGO=stg.E2_NATUREZ
+      and sed.ED_FILIAL=stg.E2_FILORIG_sed
+
+    left join ct1_consolidate as ct1 on
+      ct1.mdmTenantID=stg.mdmTenantID
+      And ct1.company_group=stg.company_group
+      and ct1.CT1_CONTA=sed.ED_DEBITO       
+      and ct1.CT1_FILIAL=stg.E2_FILORIG_ct1
+
+    left join ctt_consolidate as ctt on
+      ctt.mdmTenantID=stg.mdmTenantID
+      And ctt.company_group=stg.company_group
+      and ctt.CUSTO=If((stg.CCUSTO is null) or (stg.CCUSTO = ''), sed.trim_ED_CCD, stg.CCUSTO)        
+      and ctt.CTT_FILIAL=stg.E2_FILORIG_ctt
+
+    left join sx5_05_consolidate on
+      sx5_05_consolidate.mdmTenantID=stg.mdmTenantID
+      And sx5_05_consolidate.company_group=stg.company_group
+      and sx5_05_consolidate.X5_CHAVE=stg.TIPO
+      and sx5_05_consolidate.X5_FILIAL=stg.E2_FILORIG_sx5
+
+    left join sx5_58_consolidate on
+      sx5_58_consolidate.mdmTenantID=stg.mdmTenantID
+      And sx5_58_consolidate.company_group=stg.company_group
+      and sx5_58_consolidate.X5_CHAVE=stg.FORMPAG
+      and sx5_58_consolidate.X5_FILIAL=stg.E2_FILORIG_sx5        
+
+    left join sev_consolidate as sev On
+      sev.mdmTenantID=stg.mdmTenantID 
+      And sev.company_group=stg.company_group 
+      And sev.EV_FILIAL=stg.E2_FILIAL 
+      And sev.EV_PREFIXO=stg.E2_PREFIXO 
+      And sev.EV_NUM=stg.E2_NUM 
+      And sev.EV_PARCELA=stg.E2_PARCELA	
+      And sev.EV_TIPO=stg.E2_TIPO 
+      And sev.EV_CLIFOR=stg.FORNECE
+      And sev.EV_LOJA=stg.LOJA
+    
+    left join sez_consolidate as sez On
+      sez.mdmTenantID=stg.mdmTenantID
+      And sez.company_group=stg.company_group 
+      And sev.EV_FILIAL=sez.EZ_FILIAL 
+      And sev.EV_PREFIXO=sez.EZ_PREFIXO 
+      And sev.EV_NUM=sez.EZ_NUM 
+      And sev.EV_PARCELA=sez.EZ_PARCELA	
+      And sev.EV_TIPO=sez.EZ_TIPO 
+      And sev.EV_CLIFOR=sez.EZ_CLIFOR 
+      And sev.EV_LOJA=sez.EZ_LOJA 
+      And sev.EV_NATUREZ=sez.EZ_NATUREZ 
+
+    Left Join currency On
+      stg.mdmTenantId = currency.mdmTenantId
+      And stg.company_group = currency.company_group                
+      And stg.MOEDA= currency.SplitProtheusPk
+
+    left join sa2_consolidate as sa2 On
+      sa2.mdmTenantID=stg.mdmTenantID
+      And sa2.company_group=stg.company_group
+      And sa2.A2_COD=stg.E2_FORNECE
+      And sa2.A2_LOJA=stg.E2_LOJA
+      And sa2.A2_FILIAL=stg.E2_FILORIG_sa2
+    
+    left join pa_mov On
+      stg.mdmTenantID = pa_mov.tenantId
+      And stg.company_group=pa_mov.comp_group 
+      And stg.E2_FILIAL=pa_mov.fk7_filtit 
+      And stg.E2_PREFIXO=pa_mov.fk7_prefix
+      And stg.E2_NUM=pa_mov.fk7_num
+      And stg.E2_PARCELA=pa_mov.fk7_parcel
+      And stg.E2_TIPO=pa_mov.fk7_tipo
+      And stg.FORNECE=pa_mov.fk7_clifor
+      And stg.LOJA=pa_mov.fk7_loja
+      And stg.Deleted=pa_mov.pa_deleted
+  --timestamp-- WHERE
+  --timestamp--   IF( IFNULL(UNIX_MICROS(SAFE.TIMESTAMP(stg.__mdmCounterForEntity2)), 0) > stg.maxStagingCounter,
+  --timestamp--     True,
+  --timestamp--     IF( IFNULL(UNIX_MICROS(SAFE.TIMESTAMP(sev.__mdmCounterForEntity3)), 0) > stg.maxStagingCounter,
+  --timestamp--       True,
+  --timestamp--       IF( IFNULL(UNIX_MICROS(SAFE.TIMESTAMP(sez.__mdmCounterForEntity4)), 0) > stg.maxStagingCounter,
+  --timestamp--         True,
+  --timestamp--         False
+  --timestamp--       )
+  --timestamp--     )
+  --timestamp--   )
+    
+),
+
+processedData AS (  
+  SELECT
+    * Except(value, proratedvalue, integrationType, PA_MOV, __mdmCounterForEntity),    
+    If( (PA_MOV='S' And Safe_cast(value as Numeric) <= 0 ),0,value) as Value,
+    If( (PA_MOV='S' And Safe_cast(value as Numeric) <= 0 ),0,proratedvalue) as proratedValue, -- Tratamento para titulos totalmente baixado com abatimento (valor ficaria negativo)
+    If(integrationType='E' Or (PA_MOV='S' And Safe_cast(value as Numeric) <= 0 ),'E','') as integrationType,
+    false as mdmDeleted
+  FROM
+    pagar_previsto
+--WHERE
+  --rejection rules  
+),
+
+RateioEZ AS (
+  SELECT 
+    COUNT(EZ.EZ_FILIAL) as CountEZ,
+    EZ.mdmTenantID,
+    EZ.company_group,
+    EZ.EZ_FILIAL,
+    EZ.EZ_CLIFOR,
+    EZ.EZ_LOJA,
+    EZ.EZ_PREFIXO,
+    EZ.EZ_NUM,
+    EZ.EZ_PARCELA,
+    EZ.EZ_TIPO,
+    EZ.EZ_NATUREZ,
+    EZ.Deleted,
+    __mdmCounterForEntity4
+  FROM 
+    sez_consolidate as EZ
+  Group by 
+    EZ.mdmTenantID,
+    EZ.company_group,
+    EZ.EZ_FILIAL,
+    EZ.EZ_CLIFOR,
+    EZ.EZ_LOJA,
+    EZ.EZ_PREFIXO,
+    EZ.EZ_NUM,
+    EZ.EZ_PARCELA,
+    EZ.EZ_TIPO,
+    EZ.EZ_NATUREZ,
+    EZ.Deleted,
+    __mdmCounterForEntity4
+),
+
+trataRateio AS (
+  SELECT 
+    evuid                                                                       as externalCodeDetail,
+    IF( CountEZ > 0, 'E', IF( evdeleted = '1','E','') )                         as integrationType,
+    ''                                                                          as flexField003,
+    processed.*
+    EXCEPT(
+      flexField003,
+      externalCodeDetail, 
+      integrationType, 
+      clifor, 
+      clifor_loja, 
+      mdmTenantId, 
+      company_group, 
+      filE2, 
+      prefE2, 
+      numE2, 
+      parcelE2, 
+      tipoE2,
+      evdeleted,
+      ezdeleted,
+      ezuid,
+      evuid,
+      __mdmCounterForEntity5
+    ),
+    GREATEST(
+      processed.__mdmCounterForEntity5,
+      IFNULL(UNIX_MICROS(SAFE.TIMESTAMP(RateioEZ.__mdmCounterForEntity4)), 0)
+    ) as __mdmCounterForEntityTrataRateio
+    FROM 
+      processedData as processed
+      Left Join RateioEZ as RateioEZ on
+        RateioEZ.mdmTenantID = processed.mdmTenantID
+        And RateioEZ.company_group = processed.company_group
+        And RateioEZ.EZ_FILIAL  = processed.filE2
+        And RateioEZ.EZ_CLIFOR  = processed.clifor
+        And RateioEZ.EZ_LOJA    = processed.clifor_loja
+        And RateioEZ.EZ_PREFIXO = processed.prefE2
+        And RateioEZ.EZ_NUM = processed.numE2
+        And RateioEZ.EZ_PARCELA = processed.parcelE2
+        And RateioEZ.EZ_TIPO = processed.tipoE2
+        AND RateioEZ.EZ_NATUREZ = processed.flexField002 
+        AND RateioEZ.Deleted = 'false'
+    WHERE
+      ((ezdeleted = '1' and evdeleted = '0')
+        OR (evdeleted = '1' and ezdeleted = '0')
+      )
+      --timestamp-- AND IF( processed.__mdmCounterForEntity5 > processed.maxStagingCounter,
+      --timestamp--   True,
+      --timestamp--   IF( IFNULL(UNIX_MICROS(SAFE.TIMESTAMP(RateioEZ.__mdmCounterForEntity4)), 0) > processed.maxStagingCounter,
+      --timestamp--     True,
+      --timestamp--     False
+      --timestamp--   )
+      --timestamp-- ) 
+),
+
+all_processed as (
+  select
+    externalCodeDetail,
+    integrationType,
+    flexField003,
+    * EXCEPT(
+      externalCodeDetail,
+      integrationType,
+      flexField003, 
+      clifor, 
+      clifor_loja, 
+      mdmTenantId, 
+      company_group, 
+      filE2, 
+      prefE2, 
+      numE2, 
+      parcelE2, 
+      tipoE2,
+      evdeleted,
+      ezdeleted,
+      ezuid,
+      evuid,
+      __mdmCounterForEntity5
+    ),
+    __mdmCounterForEntity5 as __mdmCounterForEntity
+  from 
+    processedData
+    union all		
+    select 
+      * Except(ranking_proc)
+    from
+      (select
+        * EXCEPT(__mdmCounterForEntityTrataRateio),
+        __mdmCounterForEntityTrataRateio as __mdmCounterForEntity,
+        ROW_NUMBER() OVER (PARTITION BY externalcodeheader, externalcodedetail, integrationType ORDER BY __mdmCounterForEntityTrataRateio DESC) ranking_proc
+      from
+        trataRateio
+      ) as union_all_consolidate_rank
+    where
+        ranking_proc = 1
+)
+--[automacao_inicio_sql]
+SELECT * FROM all_processed
+--[automacao_fim_sql]

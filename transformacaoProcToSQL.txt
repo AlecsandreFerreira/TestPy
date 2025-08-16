@@ -1,0 +1,33 @@
+# Transformacao Procedure to Consulta SQL sem afetar tabela principal #
+# EXECUTAR: --exec FIN006_33_T1 'D MG 01 ', 'T1', 'D ', 'MG ', '01 ', 'ea1be21302c24f928138e824c8306198', '19700101', '20250308', 'S', 'N', '0', '0'
+#	# Remover a clausula create proc #
+#	# Remover o primeiro BEGIN e END #
+#   # Remover qualquer insert, delete da F7IT10
+#   # Alimentar variaveis parametro e tambem criar var protheus_pk
+#   # Inserir truncate em F7XCOPY, senão o DROP pode dar erro   ex: TRUNCATE TABLE F7XCOPY
+#   # Substituir delete do F7I por Drop table nome_tabela_copia ex: DROP TABLE F7XCOPY
+#   # Inserir abaixo select into * com o nome_tabela_copia      ex: SELECT F7I_STAMP , F7I_EXTCDH , F7I_EXTCDD , F7I_GRPEMP , F7I_EMPR , F7I_UNID , F7I_FILNEG , F7I_ORGSYT , 
+#                                                                   #F7I_DSCSYT , F7I_EMISSA , F7I_EMIS1 , F7I_HIST , F7I_TIPO , F7I_TIPDSC , F7I_PREFIX , F7I_NUM , F7I_PARCEL , 
+#                                                                   #F7I_MOEDA , F7I_DSCMDA , F7I_MOEDB , F7I_DSCMDB , F7I_VENCTO , F7I_VENCRE , F7I_DTPGTO , F7I_TPEVNT , F7I_BANCO , 
+#                                                                   #F7I_AGENCI , F7I_CONTA , F7I_PREV , F7I_FLBENF , F7I_CDBENF , F7I_LJBENF , F7I_NBENEF , F7I_TPBENF , F7I_ORBENF , 
+#                                                                   #F7I_SITUAC , F7I_DSCSIT , F7I_IDMOV , F7I_SALDO , F7I_VLPROP , F7I_VLCRUZ , F7I_CONVBS , F7I_FXRTBS , F7I_VLRCNT , 
+#                                                                   #F7I_CONVCT , F7I_FXRTCT , F7I_CNTCTB , F7I_DSCCTB , F7I_NATCTA , F7I_CCUSTO , F7I_DSCCCT , F7I_NATURE , F7I_NATRAT , 
+#                                                                   #F7I_CCDRAT , F7I_INTEGR, CAST('' AS CHAR(50)) as protheus_pk INTO F7XCOPY FROM F7IT10 
+#   # Inserir truncate dos 10 registros                         ex: TRUNCATE TABLE F7XCOPY
+#   # Inserir no select, cursor, e alimentacao variaveis protheus_pk
+#   # Trocar no fim o Insert Into do fim pela nome_tabela_copia ex: INSERT INTO F7XCOPY ao inves de F7IT10
+#   # Inserir em PROCFINAL                                      ex: SELECT TRIM(F7I_ORIGIN) F7I_ORIGIN  , TRIM(F7I_EXTCDH) F7I_EXTCDH  , TRIM(F7I_EXTCDD) F7I_EXTCDD  ,F7I_EMISSA F7I_EMISSA,
+#                                                                   #F7I_EMIS1  F7I_EMIS1   ,TRIM(F7I_HIST)   F7I_HIST    ,TRIM(F7I_TIPO)   F7I_TIPO    ,TRIM(F7I_TIPDSC) F7I_TIPDSC  , 
+#                                                                   #TRIM(F7I_PREFIX) F7I_PREFIX  , TRIM(F7I_NUM)    F7I_NUM     ,    F7I_DTPGTO F7I_DTPGTO  , TRIM(F7I_BANCO ) F7I_BANCO   ,
+#                                                                   #TRIM(F7I_PARCEL) F7I_PARCEL  ,TRIM(F7I_MOEDA ) F7I_MOEDA   ,    TRIM(F7I_DSCMDA) F7I_DSCMDA  , F7I_MOEDB  F7I_MOEDB   ,
+#                                                                   #TRIM(F7I_DSCMDB) F7I_DSCMDB  , F7I_VENCTO F7I_VENCTO  ,F7I_VENCRE F7I_VENCRE  , TRIM(F7I_AGENCI) F7I_AGENCI  ,TRIM(F7I_CONTA)	 F7I_CONTA,
+#                                                                   #TRIM(F7I_FLBENF) F7I_FLBENF  , TRIM(F7I_CDBENF) F7I_CDBENF  ,TRIM(F7I_LJBENF) F7I_LJBENF  ,TRIM(F7I_NBENEF) F7I_NBENEF  ,F7I_MOVIM	 F7I_MOVIM,
+#                                                                   #F7I_VLCRUZ  F7I_VLCRUZ  ,TRIM(F7I_CNTCTB) F7I_CNTCTB  ,   TRIM(F7I_DSCCTB) F7I_DSCCTB  ,TRIM(F7I_NATCTA) F7I_NATCTA  , TRIM(F7I_DSCCCT) F7I_DSCCCT,
+#                                                                   #F7I_DTDISP F7I_DTDISP  ,TRIM(F7I_NATURE) F7I_NATURE  , TRIM(F7I_DEBITO) F7I_DEBITO  ,TRIM(F7I_CCD)    F7I_CCD     ,TRIM(F7I_CCC)    F7I_CCC,
+#                                                                   #TRIM(F7I_ITEMCT) F7I_ITEMCT  , TRIM(F7I_ITEMD)  F7I_ITEMD   ,  TRIM(F7I_ITEMC)  F7I_ITEMC   ,TRIM(F7I_CLVL)   F7I_CLVL    ,
+#                                                                   #TRIM(F7I_CLVLCR) F7I_CLVLCR  ,TRIM(F7I_NUMBOR) F7I_NUMBOR  ,   TRIM(F7I_HISTOR) F7I_HISTOR  , F7I_CONVBS  F7I_CONVBS  , F7I_CONVCT   F7I_CONVCT,
+#                                                                   #F7I_VLPROP   F7I_VLPROP  ,TRIM(F7I_ORGSYT) F7I_ORGSYT  ,TRIM(F7I_DSCSYT) F7I_DSCSYT  , TRIM(F7I_GRPEMP) F7I_GRPEMP  ,  TRIM(F7I_DSCMOV) F7I_DSCMOV,
+#                                                                   #TRIM(F7I_IDMOV) F7I_IDMOV   ,    TRIM(F7I_NATRAT) F7I_NATRAT  ,  TRIM(F7I_CCDRAT) F7I_CCDRAT  ,  TRIM(F7I_CLVLDB) F7I_CLVLDB  ,
+#                                                                   #TRIM(F7I_EMPR)   F7I_EMPR, TRIM(F7I_UNID)   F7I_UNID    , TRIM(F7I_FILNEG) F7I_FILNEG FROM F7XCOPY
+#   # Inserir protheus_pk no fim da gravacao
+#   # Inserir F7I_STAMP, F7N_STAMP no fim da gravacao

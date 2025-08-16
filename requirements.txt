@@ -1,0 +1,13 @@
+google-cloud-bigquery
+pyarrow
+pandas
+Jinja2==3.0.1
+jinjasql
+db-dtypes
+datacompy
+python-dotenv
+modin[dask]
+pycarol==2.55.00
+rsa==4.7.2
+pip-system-certs
+pyodbc

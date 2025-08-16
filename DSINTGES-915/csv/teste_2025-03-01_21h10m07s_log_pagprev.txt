@@ -1,0 +1,261 @@
+
+DRIVER={SQL Server};SERVER=10.171.83.27;DATABASE=P1212410_GesplanDev;UID=sa;PWD=#;
+Running SQL for OLD data at 2025-03-01_21h10m07s...
+CSV BQ GERADO AS 2025-03-01 21:11:11
+Running SQL for NEW data at 2025-03-01_21h10m07s..._
+CSV SQL GERADO AS 2025-03-01 21:11:17
+			################################### INICIO ###################################
+ConexaoDRIVER={SQL Server};SERVER=10.171.83.27;DATABASE=P1212410_GesplanDev;UID=sa;PWD=#;
+Conexao BQCAROL_PWD=a.santana@totvs.com.br;CAROL_PWD=#;CAROLTENANT=tenanta8e10e47b8f14e18be1d60d380d4cd19;CAROLORGANIZATION=totvstechfindev;CAROLCONNECTORID=b7d398613f084c708eda8b42b36dc8d9;CAROLAPPNAME=gesplanprotheuslink;CAROLORGANIZATION=totvstechfindev
+
+INDICE SQL =  F7I_EXTCDH, F7I_EXTCDD
+INDICE BQ =  externalCodeHeader, externalCodeDetail
+
+
+			###################################
+			##### ANALISE INDICE OLD #####
+			###################################
+
+
+
+Índice: ('d2fb3d5c200a1bf8fdb2346cc7190179', 'd2fb3d5c200a1bf8fdb2346cc7190179') existente apenas em OLD
+Linha apenas na antiga: {'F7I_EXTCDH': 'd2fb3d5c200a1bf8fdb2346cc7190179', 'F7I_EXTCDD': 'd2fb3d5c200a1bf8fdb2346cc7190179', 'F7I_STAMP': '2025-02-04 18:56:10.957', 'EZ_MSUID': '', 'EV_MSUID': '5CBE5B10-F991-4F11-9255-005056ACF625', 'protheus_pk': 'T1|D MG 01|1|LF0000007||NF|LF026|00', 'E2_FILORIG': 'D MG 01 ', 'F7I_EMISSA': '20211227', 'F7I_EMIS1': '20211227', 'F7I_DSCFPG': '', 'F7I_TIPO': 'NF ', 'F7I_TIPDSC': 'Nota Fiscal                                            ', 'F7I_PREFIX': '1  ', 'F7I_NUM': 'LF0000007', 'F7I_PARCEL': ' ', 'F7I_MOEDA': '1.00', 'F7I_DSCMDA': 'REAL', 'F7I_VENCTO': '20211227', 'F7I_VENCRE': '20211227', 'F7I_FLBENF': 'D MG    ', 'F7I_CDBENF': 'LF026 ', 'F7I_LJBENF': '00', 'F7I_NBENEF': 'LF026 - SEM IMP                                   ', 'F7I_FORMPG': '  ', 'E2_BAIXA': '        ', 'E2_SALDO': '2000.00', 'ABAT': '', 'E2_ACRESC': '0.00', 'E2_DECRESC': '0.00', 'E2_TIPO': 'NF ', 'sev_deleted': ' ', 'sez_deleted': '', 'EV_PERC': '0.50', 'EZ_PERC': '', 'F7I_VLCRUZ': '2000.00', 'E2_VLCRUZ': '2000.00', 'E2_VALOR': '2000.00', 'CT1_CONTA': '', 'F7I_DSCCTB': '', 'F7I_NATCTA': '', 'E2_CCUSTO': '         ', 'ED_CCD': '         ', 'F7I_DSCCCT': '', 'F7I_NATURE': '          ', 'F7I_NATRAT': 'LF007     ', 'F7I_CCDRAT': '', 'se2_deleted': ' ', 'FK7_IDDOC': '', 'F7I_DEBITO': '                    ', 'F7I_CCD': '         ', 'F7I_CCC': '         ', 'F7I_ITEMCT': '         ', 'F7I_ITEMD': '         ', 'F7I_ITEMC': '         ', 'F7I_CLVL': '         ', 'F7I_CLVLDB': '         ', 'F7I_CLVLCR': '         ', 'F7I_NUMBOR': '      '}
+
+Índice: ('28e680331d331ffd192e0d059c3f379a', '28e680331d331ffd192e0d059c3f379a') existente apenas em OLD
+Linha apenas na antiga: {'F7I_EXTCDH': '28e680331d331ffd192e0d059c3f379a', 'F7I_EXTCDD': '28e680331d331ffd192e0d059c3f379a', 'F7I_STAMP': '2025-02-04 18:56:10.957', 'EZ_MSUID': '', 'EV_MSUID': '', 'protheus_pk': 'T1|D MG 01|PA|CT336_1||PA|000001|00', 'E2_FILORIG': 'D MG 01 ', 'F7I_EMISSA': '20221222', 'F7I_EMIS1': '20221222', 'F7I_DSCFPG': '', 'F7I_TIPO': 'PA ', 'F7I_TIPDSC': 'PAGAMENTO ANTECIPADO                                   ', 'F7I_PREFIX': ' PA', 'F7I_NUM': 'CT336_1  ', 'F7I_PARCEL': ' ', 'F7I_MOEDA': '2.00', 'F7I_DSCMDA': 'DOLAR', 'F7I_VENCTO': '20221222', 'F7I_VENCRE': '20221222', 'F7I_FLBENF': 'D MG    ', 'F7I_CDBENF': '000001', 'F7I_LJBENF': '00', 'F7I_NBENEF': 'TESTE IT                                          ', 'F7I_FORMPG': '  ', 'E2_BAIXA': '        ', 'E2_SALDO': '1000.00', 'ABAT': '', 'E2_ACRESC': '0.00', 'E2_DECRESC': '0.00', 'E2_TIPO': 'PA ', 'sev_deleted': '', 'sez_deleted': '', 'EV_PERC': '', 'EZ_PERC': '', 'F7I_VLCRUZ': '5274.70', 'E2_VLCRUZ': '5274.70', 'E2_VALOR': '1000.00', 'CT1_CONTA': '', 'F7I_DSCCTB': '', 'F7I_NATCTA': '', 'E2_CCUSTO': '         ', 'ED_CCD': '         ', 'F7I_DSCCCT': '', 'F7I_NATURE': '0000000002', 'F7I_NATRAT': '', 'F7I_CCDRAT': '', 'se2_deleted': ' ', 'FK7_IDDOC': '500960352B82ED119236005056ACF625', 'F7I_DEBITO': '                    ', 'F7I_CCD': '         ', 'F7I_CCC': '         ', 'F7I_ITEMCT': '         ', 'F7I_ITEMD': '         ', 'F7I_ITEMC': '         ', 'F7I_CLVL': '         ', 'F7I_CLVLDB': '         ', 'F7I_CLVLCR': '         ', 'F7I_NUMBOR': '      '}
+
+Índice: ('e7a347ced2df4c9edf499004c3515b32', 'e7a347ced2df4c9edf499004c3515b32') existente apenas em OLD
+Linha apenas na antiga: {'F7I_EXTCDH': 'e7a347ced2df4c9edf499004c3515b32', 'F7I_EXTCDD': 'e7a347ced2df4c9edf499004c3515b32', 'F7I_STAMP': '2025-02-04 18:56:10.957', 'EZ_MSUID': '', 'EV_MSUID': '57BE5B10-F991-4F11-A255-005056ACF625', 'protheus_pk': 'T1|D MG 01|1|LF0000004||NF|LF026|00', 'E2_FILORIG': 'D MG 01 ', 'F7I_EMISSA': '20211207', 'F7I_EMIS1': '20211207', 'F7I_DSCFPG': '', 'F7I_TIPO': 'NF ', 'F7I_TIPDSC': 'Nota Fiscal                                            ', 'F7I_PREFIX': '1  ', 'F7I_NUM': 'LF0000004', 'F7I_PARCEL': ' ', 'F7I_MOEDA': '1.00', 'F7I_DSCMDA': 'REAL', 'F7I_VENCTO': '20211207', 'F7I_VENCRE': '20211207', 'F7I_FLBENF': 'D MG    ', 'F7I_CDBENF': 'LF026 ', 'F7I_LJBENF': '00', 'F7I_NBENEF': 'LF026 - SEM IMP                                   ', 'F7I_FORMPG': '  ', 'E2_BAIXA': '        ', 'E2_SALDO': '3000.00', 'ABAT': '', 'E2_ACRESC': '0.00', 'E2_DECRESC': '0.00', 'E2_TIPO': 'NF ', 'sev_deleted': ' ', 'sez_deleted': '', 'EV_PERC': '0.50', 'EZ_PERC': '', 'F7I_VLCRUZ': '3000.00', 'E2_VLCRUZ': '3000.00', 'E2_VALOR': '3000.00', 'CT1_CONTA': '', 'F7I_DSCCTB': '', 'F7I_NATCTA': '', 'E2_CCUSTO': '         ', 'ED_CCD': '         ', 'F7I_DSCCCT': '', 'F7I_NATURE': '          ', 'F7I_NATRAT': 'LF005     ', 'F7I_CCDRAT': '', 'se2_deleted': ' ', 'FK7_IDDOC': '', 'F7I_DEBITO': '                    ', 'F7I_CCD': '         ', 'F7I_CCC': '         ', 'F7I_ITEMCT': '         ', 'F7I_ITEMD': '         ', 'F7I_ITEMC': '         ', 'F7I_CLVL': '         ', 'F7I_CLVLDB': '         ', 'F7I_CLVLCR': '         ', 'F7I_NUMBOR': '      '}
+
+Índice: ('bdba2c56766b98be1d99aa05e60263c0', 'bdba2c56766b98be1d99aa05e60263c0') existente apenas em OLD
+Linha apenas na antiga: {'F7I_EXTCDH': 'bdba2c56766b98be1d99aa05e60263c0', 'F7I_EXTCDD': 'bdba2c56766b98be1d99aa05e60263c0', 'F7I_STAMP': '2025-02-04 18:56:10.957', 'EZ_MSUID': '', 'EV_MSUID': '7ABE5B10-F991-4F11-B255-005056ACF625', 'protheus_pk': 'T1|D MG 01|FIN|FIN000158||BOL|FIN155|01', 'E2_FILORIG': 'D MG 01 ', 'F7I_EMISSA': '20161004', 'F7I_EMIS1': '20161004', 'F7I_DSCFPG': '', 'F7I_TIPO': 'BOL', 'F7I_TIPDSC': 'Boleto                                                 ', 'F7I_PREFIX': 'FIN', 'F7I_NUM': 'FIN000158', 'F7I_PARCEL': ' ', 'F7I_MOEDA': '1.00', 'F7I_DSCMDA': 'REAL', 'F7I_VENCTO': '20161004', 'F7I_VENCRE': '20161004', 'F7I_FLBENF': 'D MG    ', 'F7I_CDBENF': 'FIN155', 'F7I_LJBENF': '01', 'F7I_NBENEF': 'FORNECEDOR PJ SIMPLES                             ', 'F7I_FORMPG': '  ', 'E2_BAIXA': '        ', 'E2_SALDO': '1000.00', 'ABAT': '', 'E2_ACRESC': '0.00', 'E2_DECRESC': '0.00', 'E2_TIPO': 'BOL', 'sev_deleted': ' ', 'sez_deleted': '', 'EV_PERC': '0.50', 'EZ_PERC': '', 'F7I_VLCRUZ': '1000.00', 'E2_VLCRUZ': '1000.00', 'E2_VALOR': '1000.00', 'CT1_CONTA': '', 'F7I_DSCCTB': '', 'F7I_NATCTA': '', 'E2_CCUSTO': '         ', 'ED_CCD': '         ', 'F7I_DSCCCT': '', 'F7I_NATURE': 'FIN2000039', 'F7I_NATRAT': 'FIN2000041', 'F7I_CCDRAT': '', 'se2_deleted': ' ', 'FK7_IDDOC': '', 'F7I_DEBITO': '                    ', 'F7I_CCD': '         ', 'F7I_CCC': '         ', 'F7I_ITEMCT': '         ', 'F7I_ITEMD': '         ', 'F7I_ITEMC': '         ', 'F7I_CLVL': '         ', 'F7I_CLVLDB': '         ', 'F7I_CLVLCR': '         ', 'F7I_NUMBOR': '      '}
+
+Índice: ('ae1f8e1f80dff9b704e02c064ae25951', 'ae1f8e1f80dff9b704e02c064ae25951') existente apenas em OLD
+Linha apenas na antiga: {'F7I_EXTCDH': 'ae1f8e1f80dff9b704e02c064ae25951', 'F7I_EXTCDD': 'ae1f8e1f80dff9b704e02c064ae25951', 'F7I_STAMP': '2025-02-04 18:56:10.957', 'EZ_MSUID': '', 'EV_MSUID': '78BE5B10-F991-4F11-A255-005056ACF625', 'protheus_pk': 'T1|D MG 01|FIN|FIN000155||BOL|FIN154|01', 'E2_FILORIG': 'D MG 01 ', 'F7I_EMISSA': '20161003', 'F7I_EMIS1': '20161003', 'F7I_DSCFPG': '', 'F7I_TIPO': 'BOL', 'F7I_TIPDSC': 'Boleto                                                 ', 'F7I_PREFIX': 'FIN', 'F7I_NUM': 'FIN000155', 'F7I_PARCEL': ' ', 'F7I_MOEDA': '1.00', 'F7I_DSCMDA': 'REAL', 'F7I_VENCTO': '20161003', 'F7I_VENCRE': '20161003', 'F7I_FLBENF': 'D MG    ', 'F7I_CDBENF': 'FIN154', 'F7I_LJBENF': '01', 'F7I_NBENEF': 'FORNECEDOR PJ SIMPLES                             ', 'F7I_FORMPG': '  ', 'E2_BAIXA': '        ', 'E2_SALDO': '1000.00', 'ABAT': '', 'E2_ACRESC': '0.00', 'E2_DECRESC': '0.00', 'E2_TIPO': 'BOL', 'sev_deleted': ' ', 'sez_deleted': '', 'EV_PERC': '0.50', 'EZ_PERC': '', 'F7I_VLCRUZ': '1000.00', 'E2_VLCRUZ': '1000.00', 'E2_VALOR': '1000.00', 'CT1_CONTA': '', 'F7I_DSCCTB': '', 'F7I_NATCTA': '', 'E2_CCUSTO': '         ', 'ED_CCD': '         ', 'F7I_DSCCCT': '', 'F7I_NATURE': 'FIN2000034', 'F7I_NATRAT': 'FIN2000036', 'F7I_CCDRAT': '', 'se2_deleted': ' ', 'FK7_IDDOC': '', 'F7I_DEBITO': '                    ', 'F7I_CCD': '         ', 'F7I_CCC': '         ', 'F7I_ITEMCT': '         ', 'F7I_ITEMD': '         ', 'F7I_ITEMC': '         ', 'F7I_CLVL': '         ', 'F7I_CLVLDB': '         ', 'F7I_CLVLCR': '         ', 'F7I_NUMBOR': '      '}
+
+Índice: ('e13e920a649656accd54cf8d4e3938f4', 'e13e920a649656accd54cf8d4e3938f4') existente apenas em OLD
+Linha apenas na antiga: {'F7I_EXTCDH': 'e13e920a649656accd54cf8d4e3938f4', 'F7I_EXTCDD': 'e13e920a649656accd54cf8d4e3938f4', 'F7I_STAMP': '2025-02-04 18:56:10.957', 'EZ_MSUID': '', 'EV_MSUID': '7CBE5B10-F991-4F11-8255-005056ACF625', 'protheus_pk': 'T1|D MG 01|FIN|FIN000161||BOL|FIN156|01', 'E2_FILORIG': 'D MG 01 ', 'F7I_EMISSA': '20161005', 'F7I_EMIS1': '20161005', 'F7I_DSCFPG': '', 'F7I_TIPO': 'BOL', 'F7I_TIPDSC': 'Boleto                                                 ', 'F7I_PREFIX': 'FIN', 'F7I_NUM': 'FIN000161', 'F7I_PARCEL': ' ', 'F7I_MOEDA': '1.00', 'F7I_DSCMDA': 'REAL', 'F7I_VENCTO': '20161005', 'F7I_VENCRE': '20161005', 'F7I_FLBENF': 'D MG    ', 'F7I_CDBENF': 'FIN156', 'F7I_LJBENF': '01', 'F7I_NBENEF': 'FORNECEDOR PJ SIMPLES                             ', 'F7I_FORMPG': '  ', 'E2_BAIXA': '        ', 'E2_SALDO': '1000.00', 'ABAT': '', 'E2_ACRESC': '0.00', 'E2_DECRESC': '0.00', 'E2_TIPO': 'BOL', 'sev_deleted': ' ', 'sez_deleted': '', 'EV_PERC': '0.50', 'EZ_PERC': '', 'F7I_VLCRUZ': '1000.00', 'E2_VLCRUZ': '1000.00', 'E2_VALOR': '1000.00', 'CT1_CONTA': '', 'F7I_DSCCTB': '', 'F7I_NATCTA': '', 'E2_CCUSTO': '         ', 'ED_CCD': '         ', 'F7I_DSCCCT': '', 'F7I_NATURE': 'FIN2000044', 'F7I_NATRAT': 'FIN2000046', 'F7I_CCDRAT': '', 'se2_deleted': ' ', 'FK7_IDDOC': '', 'F7I_DEBITO': '                    ', 'F7I_CCD': '         ', 'F7I_CCC': '         ', 'F7I_ITEMCT': '         ', 'F7I_ITEMD': '         ', 'F7I_ITEMC': '         ', 'F7I_CLVL': '         ', 'F7I_CLVLDB': '         ', 'F7I_CLVLCR': '         ', 'F7I_NUMBOR': '      '}
+
+Índice: ('0624f7763f2c8fac325c6bd93fad519e', '0624f7763f2c8fac325c6bd93fad519e') existente apenas em OLD
+Linha apenas na antiga: {'F7I_EXTCDH': '0624f7763f2c8fac325c6bd93fad519e', 'F7I_EXTCDD': '0624f7763f2c8fac325c6bd93fad519e', 'F7I_STAMP': '2025-02-04 18:56:10.957', 'EZ_MSUID': 'DDBE5B10-F991-4F11-8255-005056ACF625', 'EV_MSUID': '4CBE5B10-F991-4F11-8255-005056ACF625', 'protheus_pk': 'T1|D MG 01||FINR590||NF|FR590A|01', 'E2_FILORIG': 'D MG 01 ', 'F7I_EMISSA': '20210429', 'F7I_EMIS1': '20210429', 'F7I_DSCFPG': '', 'F7I_TIPO': 'NF ', 'F7I_TIPDSC': 'Nota Fiscal                                            ', 'F7I_PREFIX': '   ', 'F7I_NUM': 'FINR590  ', 'F7I_PARCEL': ' ', 'F7I_MOEDA': '1.00', 'F7I_DSCMDA': 'REAL', 'F7I_VENCTO': '20210429', 'F7I_VENCRE': '20210429', 'F7I_FLBENF': 'D MG    ', 'F7I_CDBENF': 'FR590A', 'F7I_LJBENF': '01', 'F7I_NBENEF': 'FORNECEDOR A                                      ', 'F7I_FORMPG': '  ', 'E2_BAIXA': '        ', 'E2_SALDO': '1000.00', 'ABAT': '', 'E2_ACRESC': '0.00', 'E2_DECRESC': '0.00', 'E2_TIPO': 'NF ', 'sev_deleted': ' ', 'sez_deleted': ' ', 'EV_PERC': '0.50', 'EZ_PERC': '0.50', 'F7I_VLCRUZ': '1000.00', 'E2_VLCRUZ': '1000.00', 'E2_VALOR': '1000.00', 'CT1_CONTA': '', 'F7I_DSCCTB': '', 'F7I_NATCTA': '', 'E2_CCUSTO': '         ', 'ED_CCD': '         ', 'F7I_DSCCCT': '', 'F7I_NATURE': 'FINR590A  ', 'F7I_NATRAT': 'FINR590B  ', 'F7I_CCDRAT': 'FINR590B ', 'se2_deleted': ' ', 'FK7_IDDOC': '', 'F7I_DEBITO': '                    ', 'F7I_CCD': '         ', 'F7I_CCC': '         ', 'F7I_ITEMCT': '         ', 'F7I_ITEMD': '         ', 'F7I_ITEMC': '         ', 'F7I_CLVL': '         ', 'F7I_CLVLDB': '         ', 'F7I_CLVLCR': '         ', 'F7I_NUMBOR': '      '}
+
+Índice: ('140ac4ec269238419c73ad11c045cc27', '140ac4ec269238419c73ad11c045cc27') existente apenas em OLD
+Linha apenas na antiga: {'F7I_EXTCDH': '140ac4ec269238419c73ad11c045cc27', 'F7I_EXTCDD': '140ac4ec269238419c73ad11c045cc27', 'F7I_STAMP': '2025-02-04 18:56:10.957', 'EZ_MSUID': '', 'EV_MSUID': '50BE5B10-F991-4F11-A255-005056ACF625', 'protheus_pk': 'T1|D MG 01|001|F03077||NF|000003|01', 'E2_FILORIG': 'D MG 01 ', 'F7I_EMISSA': '20210820', 'F7I_EMIS1': '20210820', 'F7I_DSCFPG': '', 'F7I_TIPO': 'NF ', 'F7I_TIPDSC': 'Nota Fiscal                                            ', 'F7I_PREFIX': '001', 'F7I_NUM': 'F03077   ', 'F7I_PARCEL': ' ', 'F7I_MOEDA': '1.00', 'F7I_DSCMDA': 'REAL', 'F7I_VENCTO': '20210820', 'F7I_VENCRE': '20210820', 'F7I_FLBENF': 'D MG    ', 'F7I_CDBENF': '000003', 'F7I_LJBENF': '01', 'F7I_NBENEF': 'FORNECEDOR MIAMI                                  ', 'F7I_FORMPG': '  ', 'E2_BAIXA': '        ', 'E2_SALDO': '3000.00', 'ABAT': '', 'E2_ACRESC': '0.00', 'E2_DECRESC': '0.00', 'E2_TIPO': 'NF ', 'sev_deleted': ' ', 'sez_deleted': '', 'EV_PERC': '0.50', 'EZ_PERC': '', 'F7I_VLCRUZ': '3000.00', 'E2_VLCRUZ': '3000.00', 'E2_VALOR': '3000.00', 'CT1_CONTA': '', 'F7I_DSCCTB': '', 'F7I_NATCTA': '', 'E2_CCUSTO': '         ', 'ED_CCD': '         ', 'F7I_DSCCCT': '', 'F7I_NATURE': '          ', 'F7I_NATRAT': '"CSLL"    ', 'F7I_CCDRAT': '', 'se2_deleted': ' ', 'FK7_IDDOC': '', 'F7I_DEBITO': '                    ', 'F7I_CCD': '         ', 'F7I_CCC': '         ', 'F7I_ITEMCT': '         ', 'F7I_ITEMD': '         ', 'F7I_ITEMC': '         ', 'F7I_CLVL': '         ', 'F7I_CLVLDB': '         ', 'F7I_CLVLCR': '         ', 'F7I_NUMBOR': '      '}
+
+Índice: ('04e7bf476136b8eeb567bdc51d4320fc', '04e7bf476136b8eeb567bdc51d4320fc') existente apenas em OLD
+Linha apenas na antiga: {'F7I_EXTCDH': '04e7bf476136b8eeb567bdc51d4320fc', 'F7I_EXTCDD': '04e7bf476136b8eeb567bdc51d4320fc', 'F7I_STAMP': '2025-02-04 18:56:10.957', 'EZ_MSUID': '', 'EV_MSUID': '', 'protheus_pk': 'T1|D MG 01|PA|M103CT103|1|PA|000001|00', 'E2_FILORIG': 'D MG 01 ', 'F7I_EMISSA': '20240529', 'F7I_EMIS1': '20240529', 'F7I_DSCFPG': '', 'F7I_TIPO': 'PA ', 'F7I_TIPDSC': 'PAGAMENTO ANTECIPADO                                   ', 'F7I_PREFIX': ' PA', 'F7I_NUM': 'M103CT103', 'F7I_PARCEL': '1', 'F7I_MOEDA': '1.00', 'F7I_DSCMDA': 'REAL', 'F7I_VENCTO': '20240531', 'F7I_VENCRE': '20240531', 'F7I_FLBENF': 'D MG    ', 'F7I_CDBENF': '000001', 'F7I_LJBENF': '00', 'F7I_NBENEF': 'TESTE IT                                          ', 'F7I_FORMPG': '  ', 'E2_BAIXA': '        ', 'E2_SALDO': '400.00', 'ABAT': '', 'E2_ACRESC': '0.00', 'E2_DECRESC': '0.00', 'E2_TIPO': 'PA ', 'sev_deleted': '', 'sez_deleted': '', 'EV_PERC': '', 'EZ_PERC': '', 'F7I_VLCRUZ': '400.00', 'E2_VLCRUZ': '400.00', 'E2_VALOR': '400.00', 'CT1_CONTA': '', 'F7I_DSCCTB': '', 'F7I_NATCTA': '', 'E2_CCUSTO': '         ', 'ED_CCD': '         ', 'F7I_DSCCCT': '', 'F7I_NATURE': '000001    ', 'F7I_NATRAT': '', 'F7I_CCDRAT': '', 'se2_deleted': ' ', 'FK7_IDDOC': '3FC1DAA10D1E4F11B24A005056ACF625', 'F7I_DEBITO': '                    ', 'F7I_CCD': '         ', 'F7I_CCC': '         ', 'F7I_ITEMCT': '         ', 'F7I_ITEMD': '         ', 'F7I_ITEMC': '         ', 'F7I_CLVL': '         ', 'F7I_CLVLDB': '         ', 'F7I_CLVLCR': '         ', 'F7I_NUMBOR': '      '}
+
+Índice: ('dd92ad74321fc2cd8db56a45d281981c', 'dd92ad74321fc2cd8db56a45d281981c') existente apenas em OLD
+Linha apenas na antiga: {'F7I_EXTCDH': 'dd92ad74321fc2cd8db56a45d281981c', 'F7I_EXTCDD': 'dd92ad74321fc2cd8db56a45d281981c', 'F7I_STAMP': '2025-02-04 18:56:10.957', 'EZ_MSUID': 'F4BE5B10-F991-4F11-A255-005056ACF625', 'EV_MSUID': '91BE5B10-F991-4F11-8255-005056ACF625', 'protheus_pk': 'T1|D MG 01|PCO|000001||NF|PEQ000|00', 'E2_FILORIG': 'D MG 01 ', 'F7I_EMISSA': '20211027', 'F7I_EMIS1': '20211027', 'F7I_DSCFPG': '', 'F7I_TIPO': 'NF ', 'F7I_TIPDSC': 'Nota Fiscal                                            ', 'F7I_PREFIX': 'PCO', 'F7I_NUM': '000001   ', 'F7I_PARCEL': ' ', 'F7I_MOEDA': '1.00', 'F7I_DSCMDA': 'REAL', 'F7I_VENCTO': '20211027', 'F7I_VENCRE': '20211027', 'F7I_FLBENF': 'D MG    ', 'F7I_CDBENF': 'PEQ000', 'F7I_LJBENF': '00', 'F7I_NBENEF': 'FORNECEDOR SEM IMPOSTOS PEQUIM                    ', 'F7I_FORMPG': '  ', 'E2_BAIXA': '        ', 'E2_SALDO': '100.00', 'ABAT': '', 'E2_ACRESC': '0.00', 'E2_DECRESC': '0.00', 'E2_TIPO': 'NF ', 'sev_deleted': ' ', 'sez_deleted': ' ', 'EV_PERC': '0.50', 'EZ_PERC': '0.60', 'F7I_VLCRUZ': '100.00', 'E2_VLCRUZ': '100.00', 'E2_VALOR': '100.00', 'CT1_CONTA': '', 'F7I_DSCCTB': '', 'F7I_NATCTA': '', 'E2_CCUSTO': '         ', 'ED_CCD': '         ', 'F7I_DSCCCT': '', 'F7I_NATURE': '001       ', 'F7I_NATRAT': '000002    ', 'F7I_CCDRAT': '000000004', 'se2_deleted': ' ', 'FK7_IDDOC': '', 'F7I_DEBITO': '                    ', 'F7I_CCD': '         ', 'F7I_CCC': '         ', 'F7I_ITEMCT': '         ', 'F7I_ITEMD': '         ', 'F7I_ITEMC': '         ', 'F7I_CLVL': '         ', 'F7I_CLVLDB': '         ', 'F7I_CLVLCR': '         ', 'F7I_NUMBOR': '      '}
+
+			###################################
+Colunas existentes apenas em OLD:
+NOME_COLUNA: F7I_EXTCDH
+NOME_COLUNA: F7I_EXTCDD
+NOME_COLUNA: F7I_STAMP
+NOME_COLUNA: EZ_MSUID
+NOME_COLUNA: EV_MSUID
+NOME_COLUNA: protheus_pk
+NOME_COLUNA: E2_FILORIG
+NOME_COLUNA: F7I_EMISSA
+NOME_COLUNA: F7I_EMIS1
+NOME_COLUNA: F7I_DSCFPG
+NOME_COLUNA: F7I_TIPO
+NOME_COLUNA: F7I_TIPDSC
+NOME_COLUNA: F7I_PREFIX
+NOME_COLUNA: F7I_NUM
+NOME_COLUNA: F7I_PARCEL
+NOME_COLUNA: F7I_MOEDA
+NOME_COLUNA: F7I_DSCMDA
+NOME_COLUNA: F7I_VENCTO
+NOME_COLUNA: F7I_VENCRE
+NOME_COLUNA: F7I_FLBENF
+NOME_COLUNA: F7I_CDBENF
+NOME_COLUNA: F7I_LJBENF
+NOME_COLUNA: F7I_NBENEF
+NOME_COLUNA: F7I_FORMPG
+NOME_COLUNA: E2_BAIXA
+NOME_COLUNA: E2_SALDO
+NOME_COLUNA: ABAT
+NOME_COLUNA: E2_ACRESC
+NOME_COLUNA: E2_DECRESC
+NOME_COLUNA: E2_TIPO
+NOME_COLUNA: sev_deleted
+NOME_COLUNA: sez_deleted
+NOME_COLUNA: EV_PERC
+NOME_COLUNA: EZ_PERC
+NOME_COLUNA: F7I_VLCRUZ
+NOME_COLUNA: E2_VLCRUZ
+NOME_COLUNA: E2_VALOR
+NOME_COLUNA: CT1_CONTA
+NOME_COLUNA: F7I_DSCCTB
+NOME_COLUNA: F7I_NATCTA
+NOME_COLUNA: E2_CCUSTO
+NOME_COLUNA: ED_CCD
+NOME_COLUNA: F7I_DSCCCT
+NOME_COLUNA: F7I_NATURE
+NOME_COLUNA: F7I_NATRAT
+NOME_COLUNA: F7I_CCDRAT
+NOME_COLUNA: se2_deleted
+NOME_COLUNA: FK7_IDDOC
+NOME_COLUNA: F7I_DEBITO
+NOME_COLUNA: F7I_CCD
+NOME_COLUNA: F7I_CCC
+NOME_COLUNA: F7I_ITEMCT
+NOME_COLUNA: F7I_ITEMD
+NOME_COLUNA: F7I_ITEMC
+NOME_COLUNA: F7I_CLVL
+NOME_COLUNA: F7I_CLVLDB
+NOME_COLUNA: F7I_CLVLCR
+NOME_COLUNA: F7I_NUMBOR
+
+
+			###################################
+			##### ANALISE INDICE NEW #####
+			###################################
+
+
+
+Índice: ('3cde751e156419d8086d420582c508d4', '7A291DFF-A01D-4F11-9243-005056ACAB6D') existente apenas em New
+Linha apenas na nova: {'externalCodeHeader': '3cde751e156419d8086d420582c508d4', 'externalCodeDetail': '7A291DFF-A01D-4F11-9243-005056ACAB6D', 'integrationType': 'E', 'flexField003': '', 'filtroDataAtualizacao': '', '__mdmId': 'c387376686904c480aec71893c55b700', 'businessUnit_2': 'T1|D |MG ', 'divisongroup': 'T1|D |MG |01 ', 'divisiongroup': 'T1|D |MG |01 ', 'originSystem': 'CP', 'originSystemName': 'CONTAS A PAGAR', 'dateOfIssue': '2022-09-28 03:00:00', 'dataemissaoNF': '', 'datalanctoNF': '2022-09-28 03:00:00', 'description': 'SEM DESCRICAO', 'documentType': 'NF ', 'documentTypeName_ptBR': 'Nota Fiscal                                            ', 'documentNumber': 'FIN|CTB222222| |NF ', 'currency': '01-REAL', 'bankcurrency': '', 'dueDate2': '2022-09-28 03:00:00', 'dueDateReal': '2022-09-28 03:00:00', 'payday2': '', 'eventType': 'S', 'currentAccount': 'T1|D |MG |01 -PREV', 'beneficiary': 'D MG    |001   00', 'beneficiaryName': 'FORNECEDOR 001                                    ', 'beneficiaryType': '3', 'beneficiaryOrigin': 'CP', 'motionWay': '  ', 'motionWayName_ptBR': '', 'paymentNumber': '', 'valueBusiness': '80000.0', 'conversionBusiness': '1.0', 'fixedRateBusiness': '1', 'valueAccount': '0', 'conversionAccount': '1.0', 'fixedRateAccount': '1', 'accountingAccountPlan': '', 'accountingAccount': '0', 'accountingAccountName_ptBR': '', 'accountingAccountClassification': '', 'costCenterPlan': '', 'costCenter': '         ', 'compcostCenterName_ptBR': '', 'erp_id': 'T1|D MG 01|FIN|CTB222222||NF|001|00', 'flexField001': '001       ', 'flexField002': '000001    ', 'FlexField004': '', 'FlexField005': '', 'FlexField006': '', 'FlexField007': '', 'FlexField008': '-2343105.7', 'FlexField009': 'D MG', 'FlexField010': '', 'FlexField011': '', 'FlexField012': '', 'FlexField013': '', 'FlexField014': 'CTB222222', 'FlexField015': 'FIN', 'FlexField016': '', 'FlexField017': '', 'FlexField018': '', 'FlexField019': '', 'FlexField020': '', 'FlexField021': '', 'FlexField022': 'D MG 01', 'FlexField023': 'SEM IMPOSTOS', 'FlexField024': '', 'FlexField025': '', 'FlexField026': '', 'FlexField027': '', 'FlexField028': '', 'FlexField029': '', 'FlexField030': '', 'FlexField031': '', 'FlexField032': '', 'FlexField033': '', 'FlexField034': '', 'FlexField035': '', 'FlexField036': '', 'FlexField037': '', 'FlexField038': '', 'FlexField039': '', 'FlexField040': '', 'FlexField041': '', 'FlexField042': '', 'FlexField043': '', 'FlexField044': '', 'FlexField045': '', 'FlexField046': '', 'FlexField047': '', 'FlexField048': '', 'FlexField049': '', 'FlexField050': '', 'Value': '0.0', 'proratedValue': '0.0', 'mdmDeleted': 'False', '__mdmCounterForEntity': '1732044316235369'}
+
+Índice: ('375360556cfd108d01a5dd4c3f514ae9', '375360556cfd108d01a5dd4c3f514ae9') existente apenas em New
+Linha apenas na nova: {'externalCodeHeader': '375360556cfd108d01a5dd4c3f514ae9', 'externalCodeDetail': '375360556cfd108d01a5dd4c3f514ae9', 'integrationType': '', 'flexField003': '', 'filtroDataAtualizacao': '2025-02-04 18:56:10.957000', '__mdmId': '375360556cfd108d01a5dd4c3f514ae9', 'businessUnit_2': 'T1|X |FIS', 'divisongroup': 'T1|X |FIS|01 ', 'divisiongroup': 'T1|X |FIS|01 ', 'originSystem': 'CP', 'originSystemName': 'CONTAS A PAGAR', 'dateOfIssue': '2015-12-30 03:00:00', 'dataemissaoNF': '', 'datalanctoNF': '2016-01-10 03:00:00', 'description': 'SEM DESCRICAO', 'documentType': 'NF ', 'documentTypeName_ptBR': 'Nota Fiscal                                            ', 'documentNumber': 'FIS|000000150| |NF ', 'currency': '01-REAL', 'bankcurrency': '', 'dueDate2': '2015-12-30 03:00:00', 'dueDateReal': '2015-12-30 03:00:00', 'payday2': '', 'eventType': 'S', 'currentAccount': 'T1|X |FIS|01 -PREV', 'beneficiary': 'X FIS   |FIS00501', 'beneficiaryName': 'SP RET TODOS IMPOSTOS                             ', 'beneficiaryType': '3', 'beneficiaryOrigin': 'CP', 'motionWay': '  ', 'motionWayName_ptBR': '', 'paymentNumber': '', 'valueBusiness': '1425.0', 'conversionBusiness': '1.0', 'fixedRateBusiness': '1', 'valueAccount': '0', 'conversionAccount': '1.0', 'fixedRateAccount': '1', 'accountingAccountPlan': '', 'accountingAccount': '0', 'accountingAccountName_ptBR': '', 'accountingAccountClassification': '', 'costCenterPlan': '', 'costCenter': '         ', 'compcostCenterName_ptBR': '', 'erp_id': 'T1|X FIS01|FIS|000000150||NF|FIS005|01', 'flexField001': 'FIS0000007', 'flexField002': '', 'FlexField004': '', 'FlexField005': '', 'FlexField006': '', 'FlexField007': '', 'FlexField008': '98017388', 'FlexField009': 'X FIS', 'FlexField010': '', 'FlexField011': '', 'FlexField012': '', 'FlexField013': '', 'FlexField014': '000000150', 'FlexField015': 'FIS', 'FlexField016': '', 'FlexField017': '', 'FlexField018': '', 'FlexField019': '', 'FlexField020': '', 'FlexField021': '', 'FlexField022': 'X FIS01', 'FlexField023': 'RET TDS IMP PCC ALIQ N CUM', 'FlexField024': '', 'FlexField025': '', 'FlexField026': '', 'FlexField027': '', 'FlexField028': '', 'FlexField029': '', 'FlexField030': '', 'FlexField031': '', 'FlexField032': '', 'FlexField033': '', 'FlexField034': '', 'FlexField035': '', 'FlexField036': '', 'FlexField037': '', 'FlexField038': '', 'FlexField039': '', 'FlexField040': '', 'FlexField041': '', 'FlexField042': '', 'FlexField043': '', 'FlexField044': '', 'FlexField045': '', 'FlexField046': '', 'FlexField047': '', 'FlexField048': '', 'FlexField049': '', 'FlexField050': '', 'Value': '1425.0', 'proratedValue': '1425.0', 'mdmDeleted': 'False', '__mdmCounterForEntity': '1738695869731213'}
+
+Índice: ('28e9baca07ce1c5d0b2c66f248255443', '28e9baca07ce1c5d0b2c66f248255443') existente apenas em New
+Linha apenas na nova: {'externalCodeHeader': '28e9baca07ce1c5d0b2c66f248255443', 'externalCodeDetail': '28e9baca07ce1c5d0b2c66f248255443', 'integrationType': '', 'flexField003': '', 'filtroDataAtualizacao': '2025-02-04 18:56:10.957000', '__mdmId': '28e9baca07ce1c5d0b2c66f248255443', 'businessUnit_2': 'T1|M |SP ', 'divisongroup': 'T1|M |SP |02 ', 'divisiongroup': 'T1|M |SP |02 ', 'originSystem': 'CP', 'originSystemName': 'CONTAS A PAGAR', 'dateOfIssue': '2015-10-01 03:00:00', 'dataemissaoNF': '', 'datalanctoNF': '2015-10-01 03:00:00', 'description': 'SEM DESCRICAO', 'documentType': 'TX ', 'documentTypeName_ptBR': 'Titulo de Taxas                                        ', 'documentNumber': 'AGL|000000005|1|TX ', 'currency': '01-REAL', 'bankcurrency': '', 'dueDate2': '2015-11-10 03:00:00', 'dueDateReal': '2015-11-10 03:00:00', 'payday2': '', 'eventType': 'S', 'currentAccount': 'T1|M |SP |02 -PREV', 'beneficiary': 'M SP    |UNIAO 00', 'beneficiaryName': 'UNIAO                                             ', 'beneficiaryType': '3', 'beneficiaryOrigin': 'CP', 'motionWay': '  ', 'motionWayName_ptBR': '', 'paymentNumber': '', 'valueBusiness': '240.0', 'conversionBusiness': '1.0', 'fixedRateBusiness': '1', 'valueAccount': '0', 'conversionAccount': '1.0', 'fixedRateAccount': '1', 'accountingAccountPlan': '', 'accountingAccount': '0', 'accountingAccountName_ptBR': '', 'accountingAccountClassification': '', 'costCenterPlan': '', 'costCenter': '         ', 'compcostCenterName_ptBR': '', 'erp_id': 'T1|M SP 02|AGL|000000005|1|TX|UNIAO|00', 'flexField001': 'IRF       ', 'flexField002': '', 'FlexField004': '', 'FlexField005': '', 'FlexField006': '', 'FlexField007': '', 'FlexField008': '-6946', 'FlexField009': 'M SP', 'FlexField010': '', 'FlexField011': '', 'FlexField012': '', 'FlexField013': '', 'FlexField014': '000000005', 'FlexField015': 'AGL', 'FlexField016': '', 'FlexField017': '', 'FlexField018': '', 'FlexField019': '', 'FlexField020': '', 'FlexField021': '', 'FlexField022': 'M SP 02', 'FlexField023': 'IMPOSTO RENDA RETIDO NA FONTE', 'FlexField024': '', 'FlexField025': '', 'FlexField026': '', 'FlexField027': '', 'FlexField028': '', 'FlexField029': '', 'FlexField030': '', 'FlexField031': '', 'FlexField032': '', 'FlexField033': '', 'FlexField034': '', 'FlexField035': '', 'FlexField036': '', 'FlexField037': '', 'FlexField038': '', 'FlexField039': '', 'FlexField040': '', 'FlexField041': '', 'FlexField042': '', 'FlexField043': '', 'FlexField044': '', 'FlexField045': '', 'FlexField046': '', 'FlexField047': '', 'FlexField048': '', 'FlexField049': '', 'FlexField050': '', 'Value': '240.0', 'proratedValue': '240.0', 'mdmDeleted': 'False', '__mdmCounterForEntity': '1738695869879132'}
+
+Índice: ('9e24486a2baa2b790394099e35ebc106', '9e24486a2baa2b790394099e35ebc106') existente apenas em New
+Linha apenas na nova: {'externalCodeHeader': '9e24486a2baa2b790394099e35ebc106', 'externalCodeDetail': '9e24486a2baa2b790394099e35ebc106', 'integrationType': '', 'flexField003': '', 'filtroDataAtualizacao': '2025-02-04 18:56:10.957000', '__mdmId': '9e24486a2baa2b790394099e35ebc106', 'businessUnit_2': 'T1|X |TAF', 'divisongroup': 'T1|X |TAF|01 ', 'divisiongroup': 'T1|X |TAF|01 ', 'originSystem': 'CP', 'originSystemName': 'CONTAS A PAGAR', 'dateOfIssue': '2024-08-29 03:00:00', 'dataemissaoNF': '', 'datalanctoNF': '2024-08-29 03:00:00', 'description': 'SEM DESCRICAO', 'documentType': 'TX ', 'documentTypeName_ptBR': 'Titulo de Taxas                                        ', 'documentNumber': 'TAF|TAF000012|3|TX ', 'currency': '01-REAL', 'bankcurrency': '', 'dueDate2': '2024-09-20 03:00:00', 'dueDateReal': '2024-09-20 03:00:00', 'payday2': '', 'eventType': 'S', 'currentAccount': 'T1|X |TAF|01 -PREV', 'beneficiary': 'X TAF   |UNIAO 00', 'beneficiaryName': 'UNIAO                                             ', 'beneficiaryType': '3', 'beneficiaryOrigin': 'CP', 'motionWay': '  ', 'motionWayName_ptBR': '', 'paymentNumber': '', 'valueBusiness': '90.0', 'conversionBusiness': '1.0', 'fixedRateBusiness': '1', 'valueAccount': '0', 'conversionAccount': '1.0', 'fixedRateAccount': '1', 'accountingAccountPlan': '', 'accountingAccount': '0', 'accountingAccountName_ptBR': '', 'accountingAccountClassification': '', 'costCenterPlan': '', 'costCenter': '         ', 'compcostCenterName_ptBR': '', 'erp_id': 'T1|X TAF01|TAF|TAF000012|3|TX|UNIAO|00', 'flexField001': 'CSLL      ', 'flexField002': '', 'FlexField004': '', 'FlexField005': '', 'FlexField006': '', 'FlexField007': '', 'FlexField008': '-5771.55', 'FlexField009': 'X TAF', 'FlexField010': '', 'FlexField011': '', 'FlexField012': '', 'FlexField013': '', 'FlexField014': 'TAF000012', 'FlexField015': 'TAF', 'FlexField016': '', 'FlexField017': '', 'FlexField018': '', 'FlexField019': '', 'FlexField020': '', 'FlexField021': '', 'FlexField022': 'X TAF01', 'FlexField023': 'CONTRIB.S/LUCRO LIQUIDO', 'FlexField024': '', 'FlexField025': '', 'FlexField026': '', 'FlexField027': '', 'FlexField028': '', 'FlexField029': '', 'FlexField030': '', 'FlexField031': '', 'FlexField032': '', 'FlexField033': '', 'FlexField034': '', 'FlexField035': '', 'FlexField036': '', 'FlexField037': '', 'FlexField038': '', 'FlexField039': '', 'FlexField040': '', 'FlexField041': '', 'FlexField042': '', 'FlexField043': '', 'FlexField044': '', 'FlexField045': '', 'FlexField046': '', 'FlexField047': '', 'FlexField048': '', 'FlexField049': '', 'FlexField050': '', 'Value': '90.0', 'proratedValue': '90.0', 'mdmDeleted': 'False', '__mdmCounterForEntity': '1738695760866381'}
+
+Índice: ('ccaf234282c5de2556480520bc9749fb', 'ccaf234282c5de2556480520bc9749fb') existente apenas em New
+Linha apenas na nova: {'externalCodeHeader': 'ccaf234282c5de2556480520bc9749fb', 'externalCodeDetail': 'ccaf234282c5de2556480520bc9749fb', 'integrationType': '', 'flexField003': '', 'filtroDataAtualizacao': '2025-02-04 18:56:10.957000', '__mdmId': 'ccaf234282c5de2556480520bc9749fb', 'businessUnit_2': 'T1|M |PR ', 'divisongroup': 'T1|M |PR |01 ', 'divisiongroup': 'T1|M |PR |01 ', 'originSystem': 'CP', 'originSystemName': 'CONTAS A PAGAR', 'dateOfIssue': '2015-12-04 03:00:00', 'dataemissaoNF': '', 'datalanctoNF': '2015-12-04 03:00:00', 'description': 'SEM DESCRICAO', 'documentType': 'TX ', 'documentTypeName_ptBR': 'Titulo de Taxas                                        ', 'documentNumber': '   |FINCT5911|1|TX ', 'currency': '01-REAL', 'bankcurrency': '', 'dueDate2': '2016-01-08 03:00:00', 'dueDateReal': '2016-01-08 03:00:00', 'payday2': '', 'eventType': 'S', 'currentAccount': 'T1|M |PR |01 -PREV', 'beneficiary': 'M PR    |UNIAO 00', 'beneficiaryName': 'UNIAO                                             ', 'beneficiaryType': '3', 'beneficiaryOrigin': 'CP', 'motionWay': '  ', 'motionWayName_ptBR': '', 'paymentNumber': '', 'valueBusiness': '150.0', 'conversionBusiness': '1.0', 'fixedRateBusiness': '1', 'valueAccount': '0', 'conversionAccount': '1.0', 'fixedRateAccount': '1', 'accountingAccountPlan': '', 'accountingAccount': '0', 'accountingAccountName_ptBR': '', 'accountingAccountClassification': '', 'costCenterPlan': '', 'costCenter': '         ', 'compcostCenterName_ptBR': '', 'erp_id': 'T1|M PR 01||FINCT5911|1|TX|UNIAO|00', 'flexField001': 'IRF       ', 'flexField002': '', 'FlexField004': '', 'FlexField005': '', 'FlexField006': '', 'FlexField007': '', 'FlexField008': '-61122.5', 'FlexField009': 'M PR', 'FlexField010': '', 'FlexField011': '', 'FlexField012': '', 'FlexField013': '', 'FlexField014': 'FINCT5911', 'FlexField015': '', 'FlexField016': '', 'FlexField017': '', 'FlexField018': '', 'FlexField019': '', 'FlexField020': '', 'FlexField021': '', 'FlexField022': 'M PR 01', 'FlexField023': 'IMPOSTO RENDA RETIDO NA FONTE', 'FlexField024': '', 'FlexField025': '', 'FlexField026': '', 'FlexField027': '', 'FlexField028': '', 'FlexField029': '', 'FlexField030': '', 'FlexField031': '', 'FlexField032': '', 'FlexField033': '', 'FlexField034': '', 'FlexField035': '', 'FlexField036': '', 'FlexField037': '', 'FlexField038': '', 'FlexField039': '', 'FlexField040': '', 'FlexField041': '', 'FlexField042': '', 'FlexField043': '', 'FlexField044': '', 'FlexField045': '', 'FlexField046': '', 'FlexField047': '', 'FlexField048': '', 'FlexField049': '', 'FlexField050': '', 'Value': '150.0', 'proratedValue': '150.0', 'mdmDeleted': 'False', '__mdmCounterForEntity': '1738695806096666'}
+
+Índice: ('4b620fa9860a3b96b2fb1eae1e9619b9', '4b620fa9860a3b96b2fb1eae1e9619b9') existente apenas em New
+Linha apenas na nova: {'externalCodeHeader': '4b620fa9860a3b96b2fb1eae1e9619b9', 'externalCodeDetail': '4b620fa9860a3b96b2fb1eae1e9619b9', 'integrationType': '', 'flexField003': '', 'filtroDataAtualizacao': '2025-02-04 18:56:10.957000', '__mdmId': '4b620fa9860a3b96b2fb1eae1e9619b9', 'businessUnit_2': 'T1|D |MG ', 'divisongroup': 'T1|D |MG |02 ', 'divisiongroup': 'T1|D |MG |02 ', 'originSystem': 'CP', 'originSystemName': 'CONTAS A PAGAR', 'dateOfIssue': '2023-01-30 03:00:00', 'dataemissaoNF': '', 'datalanctoNF': '2023-01-30 03:00:00', 'description': 'SEM DESCRICAO', 'documentType': 'TX ', 'documentTypeName_ptBR': 'Titulo de Taxas                                        ', 'documentNumber': 'GRV|EFDF100A |1|TX ', 'currency': '01-REAL', 'bankcurrency': '', 'dueDate2': '2023-02-10 03:00:00', 'dueDateReal': '2023-02-10 03:00:00', 'payday2': '', 'eventType': 'S', 'currentAccount': 'T1|D |MG |02 -PREV', 'beneficiary': 'D MG    |UNIAO 00', 'beneficiaryName': 'UNIAO                                             ', 'beneficiaryType': '3', 'beneficiaryOrigin': 'CP', 'motionWay': '16', 'motionWayName_ptBR': 'PAGAMENTO DE TRIBUTOS - DARF NORMAL                    ', 'paymentNumber': '', 'valueBusiness': '18.0', 'conversionBusiness': '1.0', 'fixedRateBusiness': '1', 'valueAccount': '0', 'conversionAccount': '1.0', 'fixedRateAccount': '1', 'accountingAccountPlan': '', 'accountingAccount': '0', 'accountingAccountName_ptBR': '', 'accountingAccountClassification': '', 'costCenterPlan': '', 'costCenter': '         ', 'compcostCenterName_ptBR': '', 'erp_id': 'T1|D MG 02|GRV|EFDF100A|1|TX|UNIAO|00', 'flexField001': 'IRF       ', 'flexField002': '', 'FlexField004': '', 'FlexField005': '', 'FlexField006': '', 'FlexField007': '', 'FlexField008': '-33338.54', 'FlexField009': 'D MG', 'FlexField010': '', 'FlexField011': '', 'FlexField012': '', 'FlexField013': '', 'FlexField014': 'EFDF100A', 'FlexField015': 'GRV', 'FlexField016': '', 'FlexField017': '', 'FlexField018': '', 'FlexField019': '', 'FlexField020': '', 'FlexField021': '', 'FlexField022': 'D MG 02', 'FlexField023': 'IMPOSTO RENDA RETIDO NA FONTE', 'FlexField024': '', 'FlexField025': '', 'FlexField026': '', 'FlexField027': '', 'FlexField028': '', 'FlexField029': '', 'FlexField030': '', 'FlexField031': '', 'FlexField032': '', 'FlexField033': '', 'FlexField034': '', 'FlexField035': '', 'FlexField036': '', 'FlexField037': '', 'FlexField038': '', 'FlexField039': '', 'FlexField040': '', 'FlexField041': '', 'FlexField042': '', 'FlexField043': '', 'FlexField044': '', 'FlexField045': '', 'FlexField046': '', 'FlexField047': '', 'FlexField048': '', 'FlexField049': '', 'FlexField050': '', 'Value': '18.0', 'proratedValue': '18.0', 'mdmDeleted': 'False', '__mdmCounterForEntity': '1738695744829007'}
+
+Índice: ('e144d82a7d714dd9c5af4f02c22c1444', 'e144d82a7d714dd9c5af4f02c22c1444') existente apenas em New
+Linha apenas na nova: {'externalCodeHeader': 'e144d82a7d714dd9c5af4f02c22c1444', 'externalCodeDetail': 'e144d82a7d714dd9c5af4f02c22c1444', 'integrationType': '', 'flexField003': '', 'filtroDataAtualizacao': '2025-02-04 18:56:10.957000', '__mdmId': 'e144d82a7d714dd9c5af4f02c22c1444', 'businessUnit_2': 'T1|D |MG ', 'divisongroup': 'T1|D |MG |02 ', 'divisiongroup': 'T1|D |MG |02 ', 'originSystem': 'CP', 'originSystemName': 'CONTAS A PAGAR', 'dateOfIssue': '2015-11-27 03:00:00', 'dataemissaoNF': '', 'datalanctoNF': '2015-11-27 03:00:00', 'description': 'SEM DESCRICAO', 'documentType': 'ISS', 'documentTypeName_ptBR': 'Titulo de ISS                                          ', 'documentNumber': 'TST|017      |1|ISS', 'currency': '01-REAL', 'bankcurrency': '', 'dueDate2': '2015-12-10 03:00:00', 'dueDateReal': '2015-12-10 03:00:00', 'payday2': '', 'eventType': 'S', 'currentAccount': 'T1|D |MG |02 -PREV', 'beneficiary': 'D MG    |MUNIC 00', 'beneficiaryName': 'MUNICIPIO                                         ', 'beneficiaryType': '3', 'beneficiaryOrigin': 'CP', 'motionWay': '  ', 'motionWayName_ptBR': '', 'paymentNumber': '', 'valueBusiness': '30.0', 'conversionBusiness': '1.0', 'fixedRateBusiness': '1', 'valueAccount': '0', 'conversionAccount': '1.0', 'fixedRateAccount': '1', 'accountingAccountPlan': '', 'accountingAccount': '0', 'accountingAccountName_ptBR': '', 'accountingAccountClassification': '', 'costCenterPlan': '', 'costCenter': '         ', 'compcostCenterName_ptBR': '', 'erp_id': 'T1|D MG 02|TST|017|1|ISS|MUNIC|00', 'flexField001': 'ISS       ', 'flexField002': '', 'FlexField004': '', 'FlexField005': '', 'FlexField006': '', 'FlexField007': '', 'FlexField008': '-4084.16', 'FlexField009': 'D MG', 'FlexField010': '', 'FlexField011': '', 'FlexField012': '', 'FlexField013': '', 'FlexField014': '017', 'FlexField015': 'TST', 'FlexField016': '', 'FlexField017': '', 'FlexField018': '', 'FlexField019': '', 'FlexField020': '', 'FlexField021': '', 'FlexField022': 'D MG 02', 'FlexField023': 'IMPOSTO SOBRE SERVICOS', 'FlexField024': '', 'FlexField025': '', 'FlexField026': '', 'FlexField027': '', 'FlexField028': '', 'FlexField029': '', 'FlexField030': '', 'FlexField031': '', 'FlexField032': '', 'FlexField033': '', 'FlexField034': '', 'FlexField035': '', 'FlexField036': '', 'FlexField037': '', 'FlexField038': '', 'FlexField039': '', 'FlexField040': '', 'FlexField041': '', 'FlexField042': '', 'FlexField043': '', 'FlexField044': '', 'FlexField045': '', 'FlexField046': '', 'FlexField047': '', 'FlexField048': '', 'FlexField049': '', 'FlexField050': '', 'Value': '30.0', 'proratedValue': '30.0', 'mdmDeleted': 'False', '__mdmCounterForEntity': '1738695744418100'}
+
+Índice: ('0624f7763f2c8fac325c6bd93fad519e', 'BA07266F-5BDA-4F11-B766-005056AC8E04') existente apenas em New
+Linha apenas na nova: {'externalCodeHeader': '0624f7763f2c8fac325c6bd93fad519e', 'externalCodeDetail': 'BA07266F-5BDA-4F11-B766-005056AC8E04', 'integrationType': 'E', 'flexField003': '', 'filtroDataAtualizacao': '2025-02-04 18:56:10.957000', '__mdmId': '0a192626a65dd242e54b2afbc1546c0a', 'businessUnit_2': 'T1|D |MG ', 'divisongroup': 'T1|D |MG |01 ', 'divisiongroup': 'T1|D |MG |01 ', 'originSystem': 'CP', 'originSystemName': 'CONTAS A PAGAR', 'dateOfIssue': '2021-04-29 03:00:00', 'dataemissaoNF': '', 'datalanctoNF': '2021-04-29 03:00:00', 'description': 'SEM DESCRICAO', 'documentType': 'NF ', 'documentTypeName_ptBR': 'Nota Fiscal                                            ', 'documentNumber': '   |FINR590  | |NF ', 'currency': '01-REAL', 'bankcurrency': '', 'dueDate2': '2021-04-29 03:00:00', 'dueDateReal': '2021-04-29 03:00:00', 'payday2': '', 'eventType': 'S', 'currentAccount': 'T1|D |MG |01 -PREV', 'beneficiary': 'D MG    |FR590A01', 'beneficiaryName': 'FORNECEDOR A                                      ', 'beneficiaryType': '3', 'beneficiaryOrigin': 'CP', 'motionWay': '  ', 'motionWayName_ptBR': '', 'paymentNumber': '', 'valueBusiness': '1000.0', 'conversionBusiness': '1.0', 'fixedRateBusiness': '1', 'valueAccount': '0', 'conversionAccount': '1.0', 'fixedRateAccount': '1', 'accountingAccountPlan': '', 'accountingAccount': '0', 'accountingAccountName_ptBR': '', 'accountingAccountClassification': '', 'costCenterPlan': '', 'costCenter': '         ', 'compcostCenterName_ptBR': '', 'erp_id': 'T1|D MG 01||FINR590||NF|FR590A|01', 'flexField001': 'FINR590A  ', 'flexField002': 'FINR590A  ', 'FlexField004': '', 'FlexField005': '', 'FlexField006': '', 'FlexField007': '', 'FlexField008': '1000', 'FlexField009': 'D MG', 'FlexField010': '', 'FlexField011': '', 'FlexField012': '', 'FlexField013': '', 'FlexField014': 'FINR590', 'FlexField015': '', 'FlexField016': '', 'FlexField017': '', 'FlexField018': '', 'FlexField019': '', 'FlexField020': '', 'FlexField021': '', 'FlexField022': 'D MG 01', 'FlexField023': 'NATUREZA 1', 'FlexField024': '', 'FlexField025': '', 'FlexField026': '', 'FlexField027': '', 'FlexField028': '', 'FlexField029': '', 'FlexField030': '', 'FlexField031': '', 'FlexField032': '', 'FlexField033': '', 'FlexField034': '', 'FlexField035': '', 'FlexField036': '', 'FlexField037': '', 'FlexField038': '', 'FlexField039': '', 'FlexField040': '', 'FlexField041': '', 'FlexField042': '', 'FlexField043': '', 'FlexField044': '', 'FlexField045': '', 'FlexField046': '', 'FlexField047': '', 'FlexField048': '', 'FlexField049': '', 'FlexField050': '', 'Value': '1000.0', 'proratedValue': '250.0', 'mdmDeleted': 'False', '__mdmCounterForEntity': '1738695425477951'}
+
+Índice: ('3e3fdf731dbcb63bf9b654412ee5c5f7', '3e3fdf731dbcb63bf9b654412ee5c5f7') existente apenas em New
+Linha apenas na nova: {'externalCodeHeader': '3e3fdf731dbcb63bf9b654412ee5c5f7', 'externalCodeDetail': '3e3fdf731dbcb63bf9b654412ee5c5f7', 'integrationType': '', 'flexField003': '', 'filtroDataAtualizacao': '', '__mdmId': '3e3fdf731dbcb63bf9b654412ee5c5f7', 'businessUnit_2': 'T2|M |SP ', 'divisongroup': 'T2|M |SP |02 ', 'divisiongroup': 'T2|M |SP |02 ', 'originSystem': 'CP', 'originSystemName': 'CONTAS A PAGAR', 'dateOfIssue': '2020-12-09 03:00:00', 'dataemissaoNF': '', 'datalanctoNF': '2020-12-09 03:00:00', 'description': 'FINR150 - FILIAL M SP 02                ', 'documentType': 'NF ', 'documentTypeName_ptBR': 'Nota Fiscal                                            ', 'documentNumber': 'FIN|FINR15005|001|NF ', 'currency': '01-REAL', 'bankcurrency': '', 'dueDate2': '2020-12-28 03:00:00', 'dueDateReal': '2020-12-28 03:00:00', 'payday2': '', 'eventType': 'S', 'currentAccount': 'T2|M |SP |02 -PREV', 'beneficiary': 'M SP    |00000101', 'beneficiaryName': 'FORNECEDOR FINR150                                ', 'beneficiaryType': '3', 'beneficiaryOrigin': 'CP', 'motionWay': '  ', 'motionWayName_ptBR': '', 'paymentNumber': '', 'valueBusiness': '7000.0', 'conversionBusiness': '1.0', 'fixedRateBusiness': '1', 'valueAccount': '0', 'conversionAccount': '1.0', 'fixedRateAccount': '1', 'accountingAccountPlan': '', 'accountingAccount': '0', 'accountingAccountName_ptBR': '', 'accountingAccountClassification': '', 'costCenterPlan': '', 'costCenter': '         ', 'compcostCenterName_ptBR': '', 'erp_id': 'T2|M SP|FIN|FINR15005|001|NF|000001|01', 'flexField001': 'FINR150003', 'flexField002': '', 'FlexField004': '', 'FlexField005': '', 'FlexField006': '', 'FlexField007': '', 'FlexField008': '20500', 'FlexField009': 'M SP', 'FlexField010': '', 'FlexField011': '', 'FlexField012': '', 'FlexField013': '', 'FlexField014': 'FINR15005', 'FlexField015': 'FIN', 'FlexField016': '', 'FlexField017': '', 'FlexField018': '', 'FlexField019': '', 'FlexField020': '', 'FlexField021': '', 'FlexField022': 'M SP', 'FlexField023': 'FINR150 - SEM IMPOSTOS', 'FlexField024': '', 'FlexField025': '', 'FlexField026': '', 'FlexField027': '', 'FlexField028': '', 'FlexField029': '', 'FlexField030': '', 'FlexField031': '', 'FlexField032': '', 'FlexField033': '', 'FlexField034': '', 'FlexField035': '', 'FlexField036': '', 'FlexField037': '', 'FlexField038': '', 'FlexField039': '', 'FlexField040': '', 'FlexField041': '', 'FlexField042': '', 'FlexField043': '', 'FlexField044': '', 'FlexField045': '', 'FlexField046': '', 'FlexField047': '', 'FlexField048': '', 'FlexField049': '', 'FlexField050': '', 'Value': '7000.0', 'proratedValue': '7000.0', 'mdmDeleted': 'False', '__mdmCounterForEntity': '1737991318906220'}
+
+Índice: ('c70029ad2436c0a7b15b0eece445e205', '3D0E0C61-EE68-42D3-A39C-19D6EC1C734E') existente apenas em New
+Linha apenas na nova: {'externalCodeHeader': 'c70029ad2436c0a7b15b0eece445e205', 'externalCodeDetail': '3D0E0C61-EE68-42D3-A39C-19D6EC1C734E', 'integrationType': 'E', 'flexField003': '000000004', 'filtroDataAtualizacao': '2024-09-23 13:31:27.020000', '__mdmId': 'f8802e2d7e5f616ce4dc942e306c8cf8', 'businessUnit_2': 'T1|D |MG ', 'divisongroup': 'T1|D |MG |01 ', 'divisiongroup': 'T1|D |MG |01 ', 'originSystem': 'CP', 'originSystemName': 'CONTAS A PAGAR', 'dateOfIssue': '2024-09-19 03:00:00', 'dataemissaoNF': '', 'datalanctoNF': '2024-09-19 03:00:00', 'description': 'TESTE                                   ', 'documentType': 'NF ', 'documentTypeName_ptBR': 'Nota Fiscal                                            ', 'documentNumber': '   |THIAGO124| |NF ', 'currency': '01-REAL', 'bankcurrency': '', 'dueDate2': '2024-09-19 03:00:00', 'dueDateReal': '2024-09-19 03:00:00', 'payday2': '', 'eventType': 'S', 'currentAccount': 'T1|D |MG |01 -PREV', 'beneficiary': 'D MG    |00000100', 'beneficiaryName': 'TESTE IT                                          ', 'beneficiaryType': '3', 'beneficiaryOrigin': 'CP', 'motionWay': '  ', 'motionWayName_ptBR': '', 'paymentNumber': '', 'valueBusiness': '1000.0', 'conversionBusiness': '1.0', 'fixedRateBusiness': '1', 'valueAccount': '0', 'conversionAccount': '1.0', 'fixedRateAccount': '1', 'accountingAccountPlan': '', 'accountingAccount': '0', 'accountingAccountName_ptBR': '', 'accountingAccountClassification': '', 'costCenterPlan': '', 'costCenter': '         ', 'compcostCenterName_ptBR': '', 'erp_id': 'T1|D MG 01||THIAGO124||NF|000001|00', 'flexField001': '0000000001', 'flexField002': '0000001TEC', 'FlexField004': '', 'FlexField005': '', 'FlexField006': '', 'FlexField007': '', 'FlexField008': '1776967.6', 'FlexField009': 'D MG', 'FlexField010': '', 'FlexField011': '', 'FlexField012': '', 'FlexField013': '', 'FlexField014': 'THIAGO124', 'FlexField015': '', 'FlexField016': '', 'FlexField017': '', 'FlexField018': '', 'FlexField019': '', 'FlexField020': '', 'FlexField021': '', 'FlexField022': 'D MG 01', 'FlexField023': 'NATUREZA PROCESSE TMKA290', 'FlexField024': '', 'FlexField025': '', 'FlexField026': '', 'FlexField027': '', 'FlexField028': '', 'FlexField029': '', 'FlexField030': '', 'FlexField031': '', 'FlexField032': '', 'FlexField033': '', 'FlexField034': '', 'FlexField035': '', 'FlexField036': '', 'FlexField037': '', 'FlexField038': '', 'FlexField039': '', 'FlexField040': '', 'FlexField041': '', 'FlexField042': '', 'FlexField043': '', 'FlexField044': '', 'FlexField045': '', 'FlexField046': '', 'FlexField047': '', 'FlexField048': '', 'FlexField049': '', 'FlexField050': '', 'Value': '1000.0', 'proratedValue': '500.0', 'mdmDeleted': 'False', '__mdmCounterForEntity': '1727098327139924'}
+
+			###################################
+Colunas existentes apenas em NEW:
+NOME_COLUNA: externalCodeHeader
+NOME_COLUNA: externalCodeDetail
+NOME_COLUNA: integrationType
+NOME_COLUNA: flexField003
+NOME_COLUNA: filtroDataAtualizacao
+NOME_COLUNA: __mdmId
+NOME_COLUNA: businessUnit_2
+NOME_COLUNA: divisongroup
+NOME_COLUNA: divisiongroup
+NOME_COLUNA: originSystem
+NOME_COLUNA: originSystemName
+NOME_COLUNA: dateOfIssue
+NOME_COLUNA: dataemissaoNF
+NOME_COLUNA: datalanctoNF
+NOME_COLUNA: description
+NOME_COLUNA: documentType
+NOME_COLUNA: documentTypeName_ptBR
+NOME_COLUNA: documentNumber
+NOME_COLUNA: currency
+NOME_COLUNA: bankcurrency
+NOME_COLUNA: dueDate2
+NOME_COLUNA: dueDateReal
+NOME_COLUNA: payday2
+NOME_COLUNA: eventType
+NOME_COLUNA: currentAccount
+NOME_COLUNA: beneficiary
+NOME_COLUNA: beneficiaryName
+NOME_COLUNA: beneficiaryType
+NOME_COLUNA: beneficiaryOrigin
+NOME_COLUNA: motionWay
+NOME_COLUNA: motionWayName_ptBR
+NOME_COLUNA: paymentNumber
+NOME_COLUNA: valueBusiness
+NOME_COLUNA: conversionBusiness
+NOME_COLUNA: fixedRateBusiness
+NOME_COLUNA: valueAccount
+NOME_COLUNA: conversionAccount
+NOME_COLUNA: fixedRateAccount
+NOME_COLUNA: accountingAccountPlan
+NOME_COLUNA: accountingAccount
+NOME_COLUNA: accountingAccountName_ptBR
+NOME_COLUNA: accountingAccountClassification
+NOME_COLUNA: costCenterPlan
+NOME_COLUNA: costCenter
+NOME_COLUNA: compcostCenterName_ptBR
+NOME_COLUNA: erp_id
+NOME_COLUNA: flexField001
+NOME_COLUNA: flexField002
+NOME_COLUNA: FlexField004
+NOME_COLUNA: FlexField005
+NOME_COLUNA: FlexField006
+NOME_COLUNA: FlexField007
+NOME_COLUNA: FlexField008
+NOME_COLUNA: FlexField009
+NOME_COLUNA: FlexField010
+NOME_COLUNA: FlexField011
+NOME_COLUNA: FlexField012
+NOME_COLUNA: FlexField013
+NOME_COLUNA: FlexField014
+NOME_COLUNA: FlexField015
+NOME_COLUNA: FlexField016
+NOME_COLUNA: FlexField017
+NOME_COLUNA: FlexField018
+NOME_COLUNA: FlexField019
+NOME_COLUNA: FlexField020
+NOME_COLUNA: FlexField021
+NOME_COLUNA: FlexField022
+NOME_COLUNA: FlexField023
+NOME_COLUNA: FlexField024
+NOME_COLUNA: FlexField025
+NOME_COLUNA: FlexField026
+NOME_COLUNA: FlexField027
+NOME_COLUNA: FlexField028
+NOME_COLUNA: FlexField029
+NOME_COLUNA: FlexField030
+NOME_COLUNA: FlexField031
+NOME_COLUNA: FlexField032
+NOME_COLUNA: FlexField033
+NOME_COLUNA: FlexField034
+NOME_COLUNA: FlexField035
+NOME_COLUNA: FlexField036
+NOME_COLUNA: FlexField037
+NOME_COLUNA: FlexField038
+NOME_COLUNA: FlexField039
+NOME_COLUNA: FlexField040
+NOME_COLUNA: FlexField041
+NOME_COLUNA: FlexField042
+NOME_COLUNA: FlexField043
+NOME_COLUNA: FlexField044
+NOME_COLUNA: FlexField045
+NOME_COLUNA: FlexField046
+NOME_COLUNA: FlexField047
+NOME_COLUNA: FlexField048
+NOME_COLUNA: FlexField049
+NOME_COLUNA: FlexField050
+NOME_COLUNA: Value
+NOME_COLUNA: proratedValue
+NOME_COLUNA: mdmDeleted
+NOME_COLUNA: __mdmCounterForEntity
+
+
+#### ALGUNS DESTES RESUMOS SÓ SAO ALIMENTADOS QUANDO CHAVES EM COMUM SAO ENCONTRADAS: #####
+	Quantidade Chaves Encontradas em Comum entre BQ e SQL(Analise sobre CSV Limitado): 8362 (F7I_EXTCDH, F7I_EXTCDD e externalCodeHeader, externalCodeDetail)
+	Quantidade de Linhas em BQ: 11446
+	Quantidade de Linhas em SQL: 8515
+	Quantidade de Linhas SOMENTE SQL de acordo com PK(Analise sobre CSV Limitado): 28
+	Quantidade de Linhas SOMENTE BQ de acordo com PK(Analise sobre CSV Limitado): 2767
+	Quantidade de Colunas SOMENTE BQ: 99
+	Quantidade de Colunas SOMENTE SQL: 58
+Lembrando que registros provindos da Carol são coletados em Stg e podem ser alimentadas por mais de uma base de Dados
+			################################### FIM ###################################
